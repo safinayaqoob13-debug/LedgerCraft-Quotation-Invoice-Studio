@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Responsive viewport configuration for mobile, tablet, and desktop/laptop -->
+  <!-- Viewport configuration for full responsiveness across mobile, tablet, and desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LedgerCraft — Quotation &amp; Invoice Studio</title>
 
   <style>
-    /* =========================================================================
-       WARM EDITORIAL CREAM & IVORY DESIGN TOKENS
-       ========================================================================= */
+    /* Editorial warm cream & ivory palette tokens */
     :root {
       --bg: #FAF7F2;
       --surface: #FFFFFF;
@@ -20,17 +18,10 @@
       --accent-hover: #72472E;
       --accent-soft: #F6ECE5;
       --border: #E6DFD5;
-      --border-strong: #D4C8B8;
       --danger: #9B2C2C;
-      --danger-soft: #FDF3F3;
-      --success: #2F6B4E;
-      --success-soft: #EEF6F1;
       --radius: 12px;
-      --radius-sm: 8px;
       --shadow-sm: 0 2px 10px rgba(30, 27, 24, 0.04);
-      --shadow-md: 0 8px 24px rgba(30, 27, 24, 0.06);
-      --shadow-sheet: 0 14px 38px rgba(30, 27, 24, 0.08);
-      --sidebar-width: 268px;
+      --shadow-sheet: 0 14px 36px rgba(30, 27, 24, 0.08);
     }
 
     *,
@@ -43,28 +34,19 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
     }
 
     body {
       background-color: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
-      min-height: 100vh;
+      font-size: 15px;
       overflow-x: hidden;
     }
 
-    /* Classic Times New Roman for formal titles, headings, and document headers */
-    .serif-font,
-    h1, h2, h3,
-    .brand-title,
-    .page-heading,
-    .card-heading,
-    .doc-sender-name,
-    .doc-type-title,
-    .party-name,
-    .notes-heading {
+    /* Classic Times New Roman typography for headings and formal document titles */
+    .serif-heading {
       font-family: "Times New Roman", Times, Georgia, serif;
     }
 
@@ -72,157 +54,97 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* =========================================================================
-       TOP APPLICATION HEADER
-       ========================================================================= */
-    .top-header {
+    /* Top App Header */
+    .app-header {
       position: sticky;
       top: 0;
-      z-index: 45;
+      z-index: 40;
       background-color: rgba(250, 247, 242, 0.96);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
-    .top-header-inner {
-      padding: 12px 18px;
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .menu-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .menu-toggle-btn:hover,
-    .menu-toggle-btn:focus-visible {
-      background-color: var(--surface-soft);
-      border-color: var(--border-strong);
-      outline: none;
-    }
-
-    .brand-block {
+    .brand-group {
       display: flex;
       flex-direction: column;
-      min-width: 0;
     }
 
     .brand-title {
-      font-size: 1.38rem;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.45rem;
       font-weight: bold;
       color: var(--ink);
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
     }
 
-    .brand-tagline {
+    .brand-subtitle {
       font-size: 0.78rem;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .header-right {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      border: 1px solid #E3C9B8;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent);
-    }
-
-    .status-toast {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--success);
-      background-color: var(--success-soft);
-      border: 1px solid #C2DEC9;
-      padding: 6px 12px;
-      border-radius: 999px;
-      opacity: 0;
-      transform: translateY(-2px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    .status-toast.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .status-toast.error {
-      color: var(--danger);
-      background-color: var(--danger-soft);
-      border-color: #E7BABA;
-    }
-
-    /* =========================================================================
-       BUTTONS & INTERACTIVE CONTROLS
-       ========================================================================= */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 14px;
-      min-height: 38px;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.85rem;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.86rem;
       font-weight: 500;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.08s ease;
-      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
       white-space: nowrap;
     }
 
     .btn:active {
       transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: var(--surface-soft);
+      border-color: #D5CBBF;
+      outline: none;
+    }
+
+    .btn-outline-accent {
+      background-color: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline-accent:hover,
+    .btn-outline-accent:focus-visible {
+      background-color: var(--accent-soft);
+      outline: none;
     }
 
     .btn-primary {
@@ -239,340 +161,109 @@
       outline: none;
     }
 
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--ink);
-      border-color: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary:hover,
-    .btn-secondary:focus-visible {
-      background-color: var(--surface-soft);
-      border-color: var(--border-strong);
-      outline: none;
-    }
-
-    .btn-outline-accent {
-      background-color: var(--surface);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .btn-outline-accent:hover,
-    .btn-outline-accent:focus-visible {
-      background-color: var(--accent-soft);
-      outline: none;
-    }
-
-    .btn-danger-soft {
-      background-color: var(--surface);
-      color: var(--danger);
-      border-color: #E6C7C7;
-    }
-
-    .btn-danger-soft:hover,
-    .btn-danger-soft:focus-visible {
-      background-color: var(--danger-soft);
-      border-color: var(--danger);
-      outline: none;
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      min-height: 34px;
+    /* Status Toast / Banner inside header */
+    .status-pill {
       font-size: 0.8rem;
-    }
-
-    /* =========================================================================
-       SHELL LAYOUT: SIDE MENU + ACTIVE PAGE STAGE
-       ========================================================================= */
-    .app-shell {
-      display: flex;
-      min-height: calc(100vh - 65px);
-      position: relative;
-    }
-
-    .sidebar-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: rgba(30, 27, 24, 0.38);
-      z-index: 48;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid #E3C9B8;
+      padding: 5px 11px;
+      border-radius: 999px;
       opacity: 0;
       transition: opacity 0.2s ease;
+      pointer-events: none;
     }
 
-    .sidebar-backdrop.open {
-      display: block;
+    .status-pill.visible {
       opacity: 1;
     }
 
-    /* Side Menu Navigation */
-    .side-menu {
-      width: var(--sidebar-width);
-      flex-shrink: 0;
-      background-color: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 18px 14px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      z-index: 50;
-      transition: transform 0.22s ease, width 0.22s ease, padding 0.22s ease;
-    }
-
-    /* Desktop collapse support */
-    body.sidebar-collapsed .side-menu {
-      width: 0;
-      padding: 0;
-      border-right-width: 0;
-      overflow: hidden;
-    }
-
-    .side-menu-group-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      padding: 0 10px 8px;
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .nav-item-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      min-height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .nav-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .nav-icon {
-      width: 20px;
-      height: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .nav-item-btn:hover,
-    .nav-item-btn:focus-visible {
-      background-color: var(--surface-soft);
-      outline: none;
-    }
-
-    .nav-item-btn.active {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border-color: #E2C6B5;
-      font-weight: 600;
-    }
-
-    .nav-item-btn.active .nav-icon {
-      color: var(--accent);
-    }
-
-    .nav-count-pill {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background-color: var(--surface-soft);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .nav-item-btn.active .nav-count-pill {
-      background-color: var(--surface);
-      color: var(--accent);
-      border-color: #E2C6B5;
-    }
-
-    /* Sidebar Quick Snapshot Card */
-    .sidebar-summary-card {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sidebar-summary-title {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .sidebar-summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .sidebar-summary-row strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .sidebar-summary-total {
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .sidebar-summary-total span {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .sidebar-summary-total strong {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* =========================================================================
-       MAIN STAGE & PAGE VIEWS
-       ========================================================================= */
-    .main-stage {
-      flex: 1;
-      min-width: 0;
-      padding: 24px 24px 48px;
-      max-width: 1280px;
+    /* Split-Screen Workspace */
+    .workspace {
+      max-width: 1440px;
       margin: 0 auto;
-      width: 100%;
+      padding: 22px 20px 44px;
+      display: grid;
+      grid-template-columns: minmax(360px, 500px) minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
     }
 
-    .page-view {
-      display: none;
-      animation: fadeView 0.18s ease;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    @keyframes fadeView {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .page-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .page-heading {
-      font-size: 1.75rem;
-      font-weight: bold;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .page-description {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .page-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Cards & Form Grids */
-    .panel-card {
+    /* Left Editor Panel */
+    .editor-panel {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .card-heading {
-      font-size: 1.2rem;
+    .editor-section {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .editor-section:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.15rem;
       font-weight: bold;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
+    /* Segmented Toggle for Quotation vs Invoice */
+    .doc-type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-btn.active {
+      background-color: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(30, 27, 24, 0.08);
+    }
+
+    /* Form Controls */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      margin-bottom: 11px;
     }
 
     .field:last-child {
@@ -580,31 +271,23 @@
     }
 
     label {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--muted);
     }
 
-    .field-hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="date"],
+    input,
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
-      min-height: 40px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface);
+      border-radius: 8px;
+      background-color: #FFFFFF;
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.92rem;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      font-size: 0.9rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     input:focus,
@@ -617,252 +300,144 @@
 
     textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 66px;
     }
 
-    /* Segmented Document Type Toggle */
-    .doc-type-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background-color: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 4px;
-      gap: 6px;
-    }
-
-    .doc-type-btn {
-      padding: 9px 14px;
-      min-height: 40px;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .doc-type-btn.active {
-      background-color: var(--surface);
-      color: var(--accent);
-      box-shadow: 0 1px 4px rgba(30, 27, 24, 0.08);
-    }
-
-    /* =========================================================================
-       LINE ITEMS PAGE STYLING
-       ========================================================================= */
-    .items-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .line-items-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .line-item-card {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .line-item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .line-item-index {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-
-    .line-item-fields {
-      display: grid;
-      grid-template-columns: 2.2fr 0.8fr 1fr 1fr;
-      gap: 12px;
-      align-items: end;
-    }
-
-    .line-total-readout {
-      padding: 10px 12px;
-      min-height: 40px;
-      border-radius: var(--radius-sm);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .empty-items-box {
-      text-align: center;
-      padding: 36px 20px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      background-color: var(--bg);
-      color: var(--muted);
-    }
-
-    .empty-items-box p {
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-    }
-
-    .items-subtotal-bar {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .items-subtotal-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* =========================================================================
-       ADJUSTMENTS & TERMS PAGE
-       ========================================================================= */
-    .calc-preview-box {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+    /* Dynamic Line Items in Editor */
+    .items-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 460px;
-      margin-top: 8px;
+      margin-bottom: 12px;
     }
 
-    .calc-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .calc-row span:last-child {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .calc-row.total {
-      padding-top: 10px;
-      border-top: 2px solid var(--accent);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .calc-row.total span:last-child {
-      color: var(--accent);
-    }
-
-    /* =========================================================================
-       LIVE PREVIEW PAGE & A4 DOCUMENT SHEET
-       ========================================================================= */
-    .preview-toolbar {
-      background-color: var(--surface);
+    .item-row-card {
+      background-color: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 9px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .item-row-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .zoom-controls {
-      display: inline-flex;
+    .item-row-top input {
+      flex: 1;
+    }
+
+    .item-row-bottom {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 8px;
       align-items: center;
-      gap: 6px;
     }
 
-    .zoom-label {
+    .item-line-badge {
       font-size: 0.82rem;
       font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      text-align: right;
+      min-width: 96px;
+    }
+
+    .btn-icon-remove {
+      width: 34px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
       color: var(--muted);
-      min-width: 48px;
-      text-align: center;
-    }
-
-    .preview-stage-wrapper {
-      width: 100%;
-      display: flex;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      overflow-x: auto;
-      padding-bottom: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
     }
 
-    .a4-scale-box {
-      transform-origin: top center;
-      transition: transform 0.16s ease;
+    .btn-icon-remove:hover {
+      color: var(--danger);
+      border-color: #E5BDBD;
+      background-color: #FDF5F5;
+    }
+
+    .btn-add-item {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-add-item:hover {
+      background-color: #EFE0D5;
+    }
+
+    /* Right Panel: A4 Live Document Preview */
+    .preview-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .preview-label-bar {
       width: 100%;
       max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .a4-sheet {
       width: 100%;
       max-width: 820px;
-      min-height: 1020px;
+      min-height: 1040px;
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
       box-shadow: var(--shadow-sheet);
-      padding: 46px 50px;
+      padding: 48px 52px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       color: var(--ink);
     }
 
+    /* Document Header */
     .doc-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 24px;
-      padding-bottom: 22px;
+      padding-bottom: 24px;
       border-bottom: 2px solid var(--ink);
     }
 
     .doc-sender-name {
+      font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 1.65rem;
       font-weight: bold;
       color: var(--ink);
       line-height: 1.2;
       margin-bottom: 6px;
-      word-break: break-word;
     }
 
     .doc-sender-contact {
@@ -870,7 +445,6 @@
       color: var(--muted);
       white-space: pre-line;
       line-height: 1.5;
-      word-break: break-word;
     }
 
     .doc-badge-block {
@@ -879,9 +453,10 @@
     }
 
     .doc-type-title {
-      font-size: 2.1rem;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 2.15rem;
       font-weight: bold;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--accent);
       line-height: 1.1;
@@ -910,29 +485,30 @@
       text-align: right;
     }
 
+    /* Bill To / Prepared For Block */
     .doc-parties {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.2fr 0.8fr;
       gap: 24px;
       padding: 22px 0;
       border-bottom: 1px solid var(--border);
     }
 
     .party-eyebrow {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 1px;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 5px;
     }
 
     .party-name {
+      font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 1.2rem;
       font-weight: bold;
       color: var(--ink);
       margin-bottom: 4px;
-      word-break: break-word;
     }
 
     .party-details {
@@ -940,50 +516,48 @@
       color: var(--muted);
       white-space: pre-line;
       line-height: 1.5;
-      word-break: break-word;
     }
 
     .summary-callout {
       background-color: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       padding: 14px 16px;
       text-align: right;
       align-self: center;
     }
 
     .summary-callout-label {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.8px;
       color: var(--muted);
       margin-bottom: 3px;
     }
 
     .summary-callout-amount {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--ink);
     }
 
+    /* Itemized Table */
     .doc-table-wrap {
-      margin-top: 22px;
+      margin-top: 24px;
       width: 100%;
-      overflow-x: auto;
     }
 
     .doc-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 480px;
     }
 
     .doc-table thead th {
       background-color: var(--surface-soft);
       color: var(--ink);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.7px;
       font-weight: 700;
       padding: 11px 12px;
       border-top: 1px solid var(--border);
@@ -1002,31 +576,24 @@
     }
 
     .doc-table tbody td {
-      padding: 11px 12px;
+      padding: 12px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       vertical-align: top;
-    }
-
-    .doc-item-note {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 3px;
-      white-space: pre-line;
     }
 
     .doc-table tbody tr:last-child td {
       border-bottom: 1.5px solid var(--ink);
     }
 
-    .empty-row-cell {
+    .empty-row-note {
       text-align: center;
       color: var(--muted);
       font-style: italic;
-      padding: 24px 12px;
+      padding: 22px 12px;
     }
 
+    /* Totals Section */
     .doc-totals-wrap {
       margin-top: 20px;
       display: flex;
@@ -1035,10 +602,10 @@
 
     .doc-totals {
       width: 100%;
-      max-width: 320px;
+      max-width: 310px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .total-line {
@@ -1062,7 +629,7 @@
       border-top: 2px solid var(--accent);
       border-bottom: 2px solid var(--accent);
       color: var(--ink);
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       font-weight: 700;
     }
 
@@ -1071,17 +638,19 @@
       font-weight: 700;
     }
 
+    /* Payment Terms & Notes Footer on Sheet */
     .doc-footer {
-      margin-top: 34px;
+      margin-top: 36px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.3fr 0.7fr;
       gap: 24px;
       align-items: end;
     }
 
     .notes-heading {
+      font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 0.98rem;
       font-weight: bold;
       color: var(--ink);
@@ -1093,7 +662,6 @@
       color: var(--muted);
       white-space: pre-line;
       line-height: 1.55;
-      word-break: break-word;
     }
 
     .signature-box {
@@ -1105,184 +673,26 @@
       padding-top: 6px;
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 36px;
+      margin-top: 34px;
     }
 
-    /* =========================================================================
-       DRAFTS & RESET PAGE
-       ========================================================================= */
-    .draft-save-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: flex-end;
-    }
-
-    .draft-save-bar .field {
-      flex: 1;
-      min-width: 220px;
-      margin-bottom: 0;
-    }
-
-    .drafts-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .draft-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--bg);
-      flex-wrap: wrap;
-    }
-
-    .draft-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .draft-name {
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .draft-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .draft-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mode-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .mode-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      background-color: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .mode-box h3 {
-      font-size: 1.08rem;
-      font-weight: bold;
-      margin-bottom: 4px;
-    }
-
-    .mode-box p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* =========================================================================
-       RESPONSIVE BREAKPOINTS: MOBILE (<640px), TABLET (641-1024px), DESKTOP (>1024px)
-       ========================================================================= */
+    /* Responsive Adjustments */
     @media (max-width: 1024px) {
-      .side-menu {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: var(--sidebar-width);
-        padding: 18px 14px 24px;
-        border-right-width: 1px;
-        transform: translateX(-100%);
-        box-shadow: var(--shadow-md);
-      }
-
-      body.sidebar-collapsed .side-menu {
-        width: var(--sidebar-width);
-        padding: 18px 14px 24px;
-        transform: translateX(-100%);
-      }
-
-      .side-menu.drawer-open,
-      body.sidebar-collapsed .side-menu.drawer-open {
-        transform: translateX(0);
-      }
-
-      .main-stage {
-        padding: 20px 16px 40px;
-      }
-
-      .grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .line-item-fields {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .line-item-fields .desc-col {
-        grid-column: span 2;
+      .workspace {
+        grid-template-columns: 1fr;
       }
 
       .a4-sheet {
-        padding: 34px 28px;
         min-height: auto;
+        padding: 34px 28px;
       }
     }
 
     @media (max-width: 640px) {
-      .top-header-inner {
-        padding: 10px 12px;
-      }
-
-      .brand-title {
-        font-size: 1.15rem;
-      }
-
-      .brand-tagline,
-      .live-badge {
-        display: none;
-      }
-
-      .main-stage {
-        padding: 16px 12px 36px;
-      }
-
-      .page-heading {
-        font-size: 1.45rem;
-      }
-
-      .panel-card {
-        padding: 16px;
-      }
-
       .grid-2,
-      .grid-3,
-      .mode-cards-grid,
       .doc-parties,
       .doc-footer {
         grid-template-columns: 1fr;
-      }
-
-      .line-item-fields {
-        grid-template-columns: 1fr;
-      }
-
-      .line-item-fields .desc-col {
-        grid-column: span 1;
       }
 
       .doc-top {
@@ -1304,15 +714,20 @@
         text-align: left;
       }
 
+      .item-row-bottom {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .item-line-badge {
+        grid-column: span 2;
+      }
+
       .a4-sheet {
-        padding: 22px 16px;
-        border-radius: 4px;
+        padding: 24px 18px;
       }
     }
 
-    /* =========================================================================
-       PRINT / SAVE AS PDF STYLESHEET
-       ========================================================================= */
+    /* Print & Save as PDF Styling */
     @media print {
       @page {
         size: A4;
@@ -1326,35 +741,27 @@
         print-color-adjust: exact;
       }
 
-      .top-header,
-      .side-menu,
-      .sidebar-backdrop,
-      .page-header,
-      .preview-toolbar,
-      #view-details,
-      #view-items,
-      #view-adjustments,
-      #view-drafts {
+      .app-header,
+      .editor-panel,
+      .preview-label-bar {
         display: none !important;
       }
 
-      .app-shell,
-      .main-stage,
-      #view-preview,
-      .preview-stage-wrapper,
-      .a4-scale-box {
+      .workspace {
         display: block !important;
-        width: 100% !important;
         max-width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
-        transform: none !important;
-        overflow: visible !important;
+      }
+
+      .preview-column {
+        display: block !important;
+        width: 100% !important;
       }
 
       .a4-sheet {
-        width: 100% !important;
         max-width: 100% !important;
+        width: 100% !important;
         min-height: auto !important;
         border: none !important;
         border-radius: 0 !important;
@@ -1366,1621 +773,790 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Top Application Header -->
-  <header class="top-header">
-    <div class="top-header-inner">
-      <div class="header-left">
-        <button
-          type="button"
-          id="menuToggleBtn"
-          class="menu-toggle-btn"
-          aria-label="Toggle side menu"
-          aria-expanded="true"
-          aria-controls="sideMenu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-
-        <div class="brand-block">
-          <span class="brand-title">LedgerCraft &mdash; Quotation &amp; Invoice Studio</span>
-          <span class="brand-tagline">Multi-page billing workspace with real-time A4 preview &amp; exact arithmetic</span>
-        </div>
+  <!-- Sticky Top App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-title">LedgerCraft &mdash; Quotation &amp; Invoice Studio</span>
+        <span class="brand-subtitle">Instant estimates, itemized billing &amp; print-ready client documents</span>
       </div>
 
-      <div class="header-right">
-        <span class="live-badge" title="Changes update the Live Preview immediately">
-          <span class="live-dot" aria-hidden="true"></span>
-          Live Preview Ready
-        </span>
-        <span id="statusToast" class="status-toast" role="status" aria-live="polite">Saved</span>
-        <button type="button" id="quickPreviewBtn" class="btn btn-outline-accent btn-sm">Live Preview</button>
-        <button type="button" id="headerPrintBtn" class="btn btn-primary btn-sm">Print / Save PDF</button>
+      <div class="header-actions">
+        <span id="statusToast" class="status-pill" role="status" aria-live="polite">Action completed</span>
+        <button type="button" id="resetSampleBtn" class="btn btn-secondary">Reset Sample</button>
+        <button type="button" id="copySummaryBtn" class="btn btn-outline-accent">Copy Text Summary</button>
+        <button type="button" id="printPdfBtn" class="btn btn-primary">Print / Save PDF</button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile / Tablet Backdrop -->
-  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <!-- Main Split-Screen Workspace -->
+  <main class="workspace">
+    <!-- Left Editor Panel -->
+    <section class="editor-panel" aria-label="Document Editor Controls">
+      <!-- Document Type & Metadata -->
+      <div class="editor-section">
+        <h2 class="section-title">Document Details</h2>
 
-  <!-- Main Shell: Side Menu + Switched Page Stage -->
-  <div class="app-shell">
-    <!-- Side Menu Navigation -->
-    <aside id="sideMenu" class="side-menu" aria-label="Workspace Pages">
-      <div>
-        <div class="side-menu-group-label">Studio Pages</div>
-        <ul class="nav-list" role="tablist">
-          <li>
-            <button type="button" class="nav-item-btn active" data-page="details" role="tab" aria-selected="true">
-              <span class="nav-item-left">
-                <span class="nav-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                  </svg>
-                </span>
-                <span>Document &amp; Parties</span>
-              </span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" class="nav-item-btn" data-page="items" role="tab" aria-selected="false">
-              <span class="nav-item-left">
-                <span class="nav-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="8" y1="6" x2="21" y2="6"></line>
-                    <line x1="8" y1="12" x2="21" y2="12"></line>
-                    <line x1="8" y1="18" x2="21" y2="18"></line>
-                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                  </svg>
-                </span>
-                <span>Line Items</span>
-              </span>
-              <span id="navItemsCount" class="nav-count-pill tabular-nums">0</span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" class="nav-item-btn" data-page="adjustments" role="tab" aria-selected="false">
-              <span class="nav-item-left">
-                <span class="nav-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="4" y1="21" x2="4" y2="14"></line>
-                    <line x1="4" y1="10" x2="4" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="12"></line>
-                    <line x1="12" y1="8" x2="12" y2="3"></line>
-                    <line x1="20" y1="21" x2="20" y2="16"></line>
-                    <line x1="20" y1="12" x2="20" y2="3"></line>
-                    <line x1="1" y1="14" x2="7" y2="14"></line>
-                    <line x1="9" y1="8" x2="15" y2="8"></line>
-                    <line x1="17" y1="16" x2="23" y2="16"></line>
-                  </svg>
-                </span>
-                <span>Adjustments &amp; Terms</span>
-              </span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" class="nav-item-btn" data-page="preview" role="tab" aria-selected="false">
-              <span class="nav-item-left">
-                <span class="nav-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                </span>
-                <span>Live Preview</span>
-              </span>
-            </button>
-          </li>
-
-          <li>
-            <button type="button" class="nav-item-btn" data-page="drafts" role="tab" aria-selected="false">
-              <span class="nav-item-left">
-                <span class="nav-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                    <polyline points="7 3 7 8 15 8"></polyline>
-                  </svg>
-                </span>
-                <span>Drafts &amp; Reset</span>
-              </span>
-              <span id="navDraftsCount" class="nav-count-pill tabular-nums">0</span>
-            </button>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Live Calculation Snapshot in Side Menu -->
-      <div class="sidebar-summary-card tabular-nums">
-        <div class="sidebar-summary-title">Current Totals</div>
-        <div class="sidebar-summary-row">
-          <span>Document</span>
-          <strong id="sideDocType">Quotation</strong>
-        </div>
-        <div class="sidebar-summary-row">
-          <span>Subtotal</span>
-          <strong id="sideSubtotal">PKR 0.00</strong>
-        </div>
-        <div class="sidebar-summary-total">
-          <span id="sideGrandLabel">Total</span>
-          <strong id="sideGrandTotal">PKR 0.00</strong>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Stage: Separate Switched Pages -->
-    <main class="main-stage">
-      <!-- =====================================================================
-           PAGE 1: DOCUMENT & PARTIES
-           ===================================================================== -->
-      <section id="view-details" class="page-view active" aria-labelledby="heading-details">
-        <div class="page-header">
-          <div>
-            <h1 id="heading-details" class="page-heading">Document &amp; Parties</h1>
-            <p class="page-description">Configure your document type, reference number, currency, dates, and sender/client details.</p>
-          </div>
-          <div class="page-header-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-goto="items">Next: Line Items &rarr;</button>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <h2 class="card-heading">Document Type &amp; Metadata</h2>
-
-          <div class="grid-2">
-            <div class="field">
-              <label>Document Type</label>
-              <div class="doc-type-switch" role="group" aria-label="Document Type">
-                <button type="button" class="doc-type-btn active" data-doc-type="Quotation">Quotation</button>
-                <button type="button" class="doc-type-btn" data-doc-type="Invoice">Invoice</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="currencySelect">Currency</label>
-              <select id="currencySelect">
-                <option value="PKR">PKR (Pakistani Rupee)</option>
-                <option value="USD">USD ($ US Dollar)</option>
-                <option value="AED">AED (UAE Dirham)</option>
-                <option value="GBP">GBP (&pound; British Pound)</option>
-                <option value="EUR">EUR (&euro; Euro)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-3">
-            <div class="field">
-              <label for="docNumber">Document Number</label>
-              <input type="text" id="docNumber" placeholder="e.g., QT-2026-001 or INV-001" />
-            </div>
-
-            <div class="field">
-              <label for="issueDate">Issue Date</label>
-              <input type="date" id="issueDate" />
-            </div>
-
-            <div class="field">
-              <label for="dueDate" id="dueDateLabel">Valid Until Date</label>
-              <input type="date" id="dueDate" />
-            </div>
+        <div class="field">
+          <label>Document Type</label>
+          <div class="doc-type-toggle" role="group" aria-label="Choose Document Type">
+            <button type="button" class="toggle-btn active" data-doc-type="Quotation">Quotation</button>
+            <button type="button" class="toggle-btn" data-doc-type="Invoice">Invoice</button>
           </div>
         </div>
 
         <div class="grid-2">
-          <div class="panel-card">
-            <h2 class="card-heading">Your Business / Studio</h2>
-            <div class="field">
-              <label for="senderName">Business or Studio Name</label>
-              <input type="text" id="senderName" placeholder="Enter your business or studio name" />
-            </div>
-            <div class="field">
-              <label for="senderContact">Contact Details &amp; Address</label>
-              <textarea id="senderContact" rows="3" placeholder="Email, phone number, city, or registration details"></textarea>
-            </div>
-          </div>
-
-          <div class="panel-card">
-            <h2 class="card-heading" id="clientCardHeading">Prepared For (Client)</h2>
-            <div class="field">
-              <label for="clientName">Client Name or Company</label>
-              <input type="text" id="clientName" placeholder="Enter client name or organization" />
-            </div>
-            <div class="field">
-              <label for="clientContact">Client Contact &amp; Address</label>
-              <textarea id="clientContact" rows="3" placeholder="Client email, phone number, or billing address"></textarea>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           PAGE 2: LINE ITEMS
-           ===================================================================== -->
-      <section id="view-items" class="page-view" aria-labelledby="heading-items">
-        <div class="page-header">
-          <div>
-            <h1 id="heading-items" class="page-heading">Line Items</h1>
-            <p class="page-description">Add items manually and enter exact quantities and unit prices. Amounts are calculated strictly from your entries.</p>
-          </div>
-          <div class="page-header-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-goto="adjustments">Next: Adjustments &amp; Terms &rarr;</button>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <div class="items-toolbar">
-            <h2 class="card-heading" style="margin-bottom: 0;">Itemized Deliverables</h2>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" id="clearAllItemsBtn" class="btn btn-danger-soft btn-sm">Clear All Items</button>
-              <button type="button" id="addLineItemBtn" class="btn btn-primary btn-sm">+ Add Line Item</button>
-            </div>
-          </div>
-
-          <div id="lineItemsContainer" class="line-items-stack"></div>
-
-          <div class="items-subtotal-bar tabular-nums">
-            <span style="font-size: 0.86rem; color: var(--muted);">
-              Exact item subtotal (<span id="itemsCountSummary">0</span> items)
-            </span>
-            <span class="items-subtotal-value" id="itemsPageSubtotal">PKR 0.00</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           PAGE 3: ADJUSTMENTS & TERMS
-           ===================================================================== -->
-      <section id="view-adjustments" class="page-view" aria-labelledby="heading-adjustments">
-        <div class="page-header">
-          <div>
-            <h1 id="heading-adjustments" class="page-heading">Adjustments &amp; Terms</h1>
-            <p class="page-description">Set percentage discount or tax/GST, shipping/advance if applicable, and payment terms.</p>
-          </div>
-          <div class="page-header-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-goto="preview">Open Live Preview &rarr;</button>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <h2 class="card-heading">Percentage Adjustments &amp; Extra Fees</h2>
-
-          <div class="grid-3">
-            <div class="field">
-              <label for="discountPercentInput">Discount (%)</label>
-              <input type="number" id="discountPercentInput" min="0" max="100" step="0.01" placeholder="0" class="tabular-nums" />
-              <span class="field-hint">Applied to items subtotal before tax</span>
-            </div>
-
-            <div class="field">
-              <label for="taxPercentInput">Tax / GST (%)</label>
-              <input type="number" id="taxPercentInput" min="0" max="100" step="0.01" placeholder="0" class="tabular-nums" />
-              <span class="field-hint">Applied to discounted taxable amount</span>
-            </div>
-
-            <div class="field">
-              <label for="extraFeeInput">Additional Fee / Shipping</label>
-              <input type="number" id="extraFeeInput" min="0" step="0.01" placeholder="0.00" class="tabular-nums" />
-              <span class="field-hint">Flat amount added to final total</span>
-            </div>
-          </div>
-
-          <div class="calc-preview-box tabular-nums">
-            <div class="calc-row">
-              <span>Items Subtotal</span>
-              <span id="adjSubtotal">PKR 0.00</span>
-            </div>
-            <div class="calc-row">
-              <span id="adjDiscountLabel">Discount (0%)</span>
-              <span id="adjDiscountVal">- PKR 0.00</span>
-            </div>
-            <div class="calc-row">
-              <span id="adjTaxLabel">Tax / GST (0%)</span>
-              <span id="adjTaxVal">+ PKR 0.00</span>
-            </div>
-            <div class="calc-row">
-              <span>Additional Fee / Shipping</span>
-              <span id="adjFeeVal">+ PKR 0.00</span>
-            </div>
-            <div class="calc-row total">
-              <span id="adjGrandLabel">Final Total</span>
-              <span id="adjGrandVal">PKR 0.00</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <h2 class="card-heading">Payment Terms, Bank Details &amp; Notes</h2>
           <div class="field">
-            <label for="paymentNotesInput">Terms &amp; Notes</label>
-            <textarea id="paymentNotesInput" rows="4" placeholder="Enter payment schedule, bank account details, validity terms, or thank-you note"></textarea>
+            <label for="docNumber">Document Number</label>
+            <input type="text" id="docNumber" placeholder="QT-2026-014" />
           </div>
           <div class="field">
-            <label for="signatoryLabelInput">Authorization / Signatory Line</label>
-            <input type="text" id="signatoryLabelInput" placeholder="e.g., Authorized Signature / Stamp" />
+            <label for="currencySelect">Currency</label>
+            <select id="currencySelect">
+              <option value="PKR">PKR (Pakistani Rupee)</option>
+              <option value="USD">USD ($ US Dollar)</option>
+              <option value="AED">AED (UAE Dirham)</option>
+              <option value="GBP">GBP (&pound; British Pound)</option>
+            </select>
           </div>
         </div>
-      </section>
 
-      <!-- =====================================================================
-           PAGE 4: LIVE PREVIEW
-           ===================================================================== -->
-      <section id="view-preview" class="page-view" aria-labelledby="heading-preview">
-        <div class="page-header">
+        <div class="grid-2">
+          <div class="field">
+            <label for="issueDate">Issue Date</label>
+            <input type="date" id="issueDate" />
+          </div>
+          <div class="field">
+            <label for="dueDate" id="dueDateLabel">Valid Until Date</label>
+            <input type="date" id="dueDate" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Sender & Client Information -->
+      <div class="editor-section">
+        <h2 class="section-title">Business &amp; Client Info</h2>
+
+        <div class="field">
+          <label for="senderName">Your Business / Studio Name</label>
+          <input type="text" id="senderName" placeholder="e.g., Zoya & Co. Digital Studio" />
+        </div>
+        <div class="field">
+          <label for="senderContact">Your Contact &amp; Address</label>
+          <textarea id="senderContact" rows="2" placeholder="Email, phone, city, or NTN/tax info"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="clientName">Client Name / Company</label>
+          <input type="text" id="clientName" placeholder="e.g., Crescent Artisans Pvt. Ltd." />
+        </div>
+        <div class="field">
+          <label for="clientContact">Client Contact / Address</label>
+          <textarea id="clientContact" rows="2" placeholder="Client email, phone, or billing address"></textarea>
+        </div>
+      </div>
+
+      <!-- Dynamic Line Items -->
+      <div class="editor-section">
+        <h2 class="section-title">
+          <span>Line Items</span>
+          <span id="itemCountBadge" style="font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 500; color: var(--muted);">3 items</span>
+        </h2>
+
+        <div id="itemsContainer" class="items-list"></div>
+
+        <button type="button" id="addItemBtn" class="btn-add-item">+ Add Line Item</button>
+      </div>
+
+      <!-- Adjustments & Terms -->
+      <div class="editor-section">
+        <h2 class="section-title">Adjustments &amp; Terms</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="discountPercent">Discount (%)</label>
+            <input type="number" id="discountPercent" min="0" max="100" step="0.5" placeholder="0" class="tabular-nums" />
+          </div>
+          <div class="field">
+            <label for="taxPercent">Tax / GST (%)</label>
+            <input type="number" id="taxPercent" min="0" max="100" step="0.5" placeholder="0" class="tabular-nums" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="paymentNotes">Payment Terms &amp; Notes</label>
+          <textarea id="paymentNotes" rows="3" placeholder="Bank transfer details, advance deposit terms, or validity notes"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right A4-Style Live Preview -->
+    <section class="preview-column" aria-label="Live Document Preview">
+      <div class="preview-label-bar">
+        <span>Live A4 Document Preview</span>
+        <span>Updates automatically as you edit</span>
+      </div>
+
+      <article class="a4-sheet" id="documentSheet">
+        <div>
+          <!-- Document Header -->
+          <div class="doc-top">
+            <div>
+              <h1 class="doc-sender-name" id="prevSenderName">Studio Name</h1>
+              <p class="doc-sender-contact" id="prevSenderContact"></p>
+            </div>
+
+            <div class="doc-badge-block">
+              <div class="doc-type-title" id="prevDocType">QUOTATION</div>
+              <table class="doc-meta-table tabular-nums">
+                <tr>
+                  <td id="prevDocNumLabel">Quote #:</td>
+                  <td id="prevDocNumber">QT-2026-014</td>
+                </tr>
+                <tr>
+                  <td>Issue Date:</td>
+                  <td id="prevIssueDate">&mdash;</td>
+                </tr>
+                <tr>
+                  <td id="prevDueLabel">Valid Until:</td>
+                  <td id="prevDueDate">&mdash;</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Client & Grand Total Callout -->
+          <div class="doc-parties">
+            <div>
+              <div class="party-eyebrow" id="prevPartyEyebrow">Prepared For</div>
+              <div class="party-name" id="prevClientName">Client Name</div>
+              <div class="party-details" id="prevClientContact"></div>
+            </div>
+
+            <div class="summary-callout">
+              <div class="summary-callout-label" id="prevCalloutLabel">Estimated Total</div>
+              <div class="summary-callout-amount tabular-nums" id="prevCalloutTotal">PKR 0.00</div>
+            </div>
+          </div>
+
+          <!-- Itemized Table -->
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width: 48%;">Description</th>
+                  <th class="center" style="width: 12%;">Qty</th>
+                  <th class="num" style="width: 20%;">Unit Price</th>
+                  <th class="num" style="width: 20%;">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="prevItemsBody" class="tabular-nums"></tbody>
+            </table>
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div class="doc-totals-wrap">
+            <div class="doc-totals tabular-nums">
+              <div class="total-line">
+                <span>Subtotal</span>
+                <span id="prevSubtotal">PKR 0.00</span>
+              </div>
+              <div class="total-line" id="prevDiscountRow">
+                <span id="prevDiscountLabel">Discount (0%)</span>
+                <span id="prevDiscountAmount">- PKR 0.00</span>
+              </div>
+              <div class="total-line" id="prevTaxRow">
+                <span id="prevTaxLabel">Tax (0%)</span>
+                <span id="prevTaxAmount">+ PKR 0.00</span>
+              </div>
+              <div class="total-line grand">
+                <span id="prevGrandLabel">Total Quoted</span>
+                <span id="prevGrandTotal">PKR 0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Authorization Footer -->
+        <div class="doc-footer">
           <div>
-            <h1 id="heading-preview" class="page-heading">Live Preview</h1>
-            <p class="page-description">Inspect your formatted A4 quotation or invoice, copy a plain-text summary, or print/save as PDF.</p>
-          </div>
-          <div class="page-header-actions">
-            <button type="button" id="previewCopyBtn" class="btn btn-secondary btn-sm">Copy Summary</button>
-            <button type="button" id="previewPrintBtn" class="btn btn-primary btn-sm">Print / Save PDF</button>
-          </div>
-        </div>
-
-        <div class="preview-toolbar">
-          <div style="font-size: 0.84rem; color: var(--muted);">
-            Viewing <strong id="previewToolbarDocType" style="color: var(--ink);">Quotation</strong> &bull; <span id="previewToolbarDocNum" class="tabular-nums"></span>
+            <h3 class="notes-heading">Payment Terms &amp; Notes</h3>
+            <p class="notes-body" id="prevNotes"></p>
           </div>
 
-          <div class="zoom-controls" aria-label="Preview Scale Controls">
-            <button type="button" id="zoomOutBtn" class="btn btn-secondary btn-sm" title="Zoom out preview">-</button>
-            <span id="zoomPercentLabel" class="zoom-label tabular-nums">100%</span>
-            <button type="button" id="zoomInBtn" class="btn btn-secondary btn-sm" title="Zoom in preview">+</button>
-            <button type="button" id="zoomResetBtn" class="btn btn-secondary btn-sm">Fit</button>
+          <div class="signature-box">
+            <div class="signature-line">Authorized Signature / Stamp</div>
           </div>
         </div>
-
-        <div class="preview-stage-wrapper">
-          <div id="a4ScaleBox" class="a4-scale-box">
-            <article class="a4-sheet" id="a4DocumentSheet">
-              <div>
-                <!-- Document Header -->
-                <div class="doc-top">
-                  <div>
-                    <h2 class="doc-sender-name" id="prevSenderName">Business / Studio Name</h2>
-                    <p class="doc-sender-contact" id="prevSenderContact"></p>
-                  </div>
-
-                  <div class="doc-badge-block">
-                    <div class="doc-type-title" id="prevDocType">QUOTATION</div>
-                    <table class="doc-meta-table tabular-nums">
-                      <tr>
-                        <td id="prevDocNumLabel">Quote #:</td>
-                        <td id="prevDocNumber">&mdash;</td>
-                      </tr>
-                      <tr>
-                        <td>Issue Date:</td>
-                        <td id="prevIssueDate">&mdash;</td>
-                      </tr>
-                      <tr>
-                        <td id="prevDueLabel">Valid Until:</td>
-                        <td id="prevDueDate">&mdash;</td>
-                      </tr>
-                    </table>
-                  </div>
-                </div>
-
-                <!-- Client & Summary Callout -->
-                <div class="doc-parties">
-                  <div>
-                    <div class="party-eyebrow" id="prevPartyEyebrow">Prepared For</div>
-                    <div class="party-name" id="prevClientName">Client Name</div>
-                    <div class="party-details" id="prevClientContact"></div>
-                  </div>
-
-                  <div class="summary-callout">
-                    <div class="summary-callout-label" id="prevCalloutLabel">Total Quoted</div>
-                    <div class="summary-callout-amount tabular-nums" id="prevCalloutAmount">PKR 0.00</div>
-                  </div>
-                </div>
-
-                <!-- Itemized Table -->
-                <div class="doc-table-wrap">
-                  <table class="doc-table">
-                    <thead>
-                      <tr>
-                        <th style="width: 48%;">Item / Description</th>
-                        <th class="center" style="width: 12%;">Qty</th>
-                        <th class="num" style="width: 20%;">Unit Price</th>
-                        <th class="num" style="width: 20%;">Line Total</th>
-                      </tr>
-                    </thead>
-                    <tbody id="prevItemsTbody" class="tabular-nums"></tbody>
-                  </table>
-                </div>
-
-                <!-- Totals Breakdown -->
-                <div class="doc-totals-wrap">
-                  <div class="doc-totals tabular-nums">
-                    <div class="total-line">
-                      <span>Subtotal</span>
-                      <span id="prevSubtotal">PKR 0.00</span>
-                    </div>
-                    <div class="total-line" id="prevDiscountLine">
-                      <span id="prevDiscountLabel">Discount</span>
-                      <span id="prevDiscountAmount">- PKR 0.00</span>
-                    </div>
-                    <div class="total-line" id="prevTaxLine">
-                      <span id="prevTaxLabel">Tax / GST</span>
-                      <span id="prevTaxAmount">+ PKR 0.00</span>
-                    </div>
-                    <div class="total-line" id="prevFeeLine">
-                      <span>Additional Fee / Shipping</span>
-                      <span id="prevFeeAmount">+ PKR 0.00</span>
-                    </div>
-                    <div class="total-line grand">
-                      <span id="prevGrandLabel">Total Quoted</span>
-                      <span id="prevGrandTotal">PKR 0.00</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Footer Notes & Signature -->
-              <div class="doc-footer">
-                <div>
-                  <h3 class="notes-heading">Payment Terms &amp; Notes</h3>
-                  <p class="notes-body" id="prevNotes"></p>
-                </div>
-
-                <div class="signature-box">
-                  <div class="signature-line" id="prevSignatoryLabel">Authorized Signature / Stamp</div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           PAGE 5: DRAFTS & RESET
-           ===================================================================== -->
-      <section id="view-drafts" class="page-view" aria-labelledby="heading-drafts">
-        <div class="page-header">
-          <div>
-            <h1 id="heading-drafts" class="page-heading">Drafts &amp; Reset</h1>
-            <p class="page-description">Save drafts locally in your browser, start with a clean blank slate, or load sample studio data.</p>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <h2 class="card-heading">Start Blank or Load Sample</h2>
-          <div class="mode-cards-grid">
-            <div class="mode-box">
-              <div>
-                <h3>Start Blank Document</h3>
-                <p>Clears pre-filled text and resets numeric fields to empty/zero so you enter every detail and price manually with no automatic ghost values.</p>
-              </div>
-              <div>
-                <button type="button" id="startBlankBtn" class="btn btn-secondary">Start Blank</button>
-              </div>
-            </div>
-
-            <div class="mode-box">
-              <div>
-                <h3>Load Sample Quotation</h3>
-                <p>Populates an example studio quotation with sample items and a 5% discount so you can test calculations, drafts, and printing right away.</p>
-              </div>
-              <div>
-                <button type="button" id="loadSampleBtn" class="btn btn-outline-accent">Load Sample</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <h2 class="card-heading">Saved Local Drafts</h2>
-
-          <div class="draft-save-bar">
-            <div class="field">
-              <label for="draftTitleInput">Draft Label</label>
-              <input type="text" id="draftTitleInput" placeholder="e.g., Client Website Quote - Draft 1" />
-            </div>
-            <button type="button" id="saveDraftBtn" class="btn btn-primary">Save Current Draft</button>
-          </div>
-
-          <div id="savedDraftsList" class="drafts-list"></div>
-        </div>
-      </section>
-    </main>
-  </div>
+      </article>
+    </section>
+  </main>
 
   <script>
     /**
      * LedgerCraft — Quotation & Invoice Studio
-     * Self-contained client-side application featuring:
-     * - Multi-page view switching via responsive side menu
-     * - Dedicated Live Preview with zoom & print-ready A4 styling
-     * - Exact integer-cent arithmetic (no floating-point precision drift)
-     * - Zero automatic/ghost values when adding rows or starting blank
-     * - LocalStorage draft management
+     * Real-time state engine, dynamic line items, currency formatting,
+     * clipboard summary export, and print-ready PDF output.
      */
-    (function ledgerCraftApp() {
-      "use strict";
+    (function initLedgerCraft() {
+      try {
+        // Default sample state tailored for realistic freelance/studio usage
+        function getDefaultState() {
+          const today = new Date();
+          const nextTwoWeeks = new Date(today);
+          nextTwoWeeks.setDate(today.getDate() + 14);
 
-      const STORAGE_DRAFTS_KEY = "ledgercraft_saved_drafts_v1";
-      const STORAGE_ACTIVE_KEY = "ledgercraft_current_doc_v1";
+          const toIsoDate = (d) => d.toISOString().split("T")[0];
 
-      // Convert decimal amount (e.g. 12.34) to integer cents (1234) without float drift
-      function toCents(value) {
-        if (value === "" || value === null || value === undefined) return 0;
-        const num = typeof value === "number" ? value : parseFloat(String(value).trim());
-        if (!Number.isFinite(num)) return 0;
-        return Math.round(num * 100);
-      }
-
-      // Convert integer cents back to exact 2-decimal number
-      function fromCents(cents) {
-        return Math.round(cents) / 100;
-      }
-
-      // Format integer cents with currency prefix and thousands separators
-      function formatCents(cents, currencyCode) {
-        const safeCents = Number.isFinite(cents) ? Math.round(cents) : 0;
-        const absDollars = (Math.abs(safeCents) / 100).toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
-        const sign = safeCents < 0 ? "-" : "";
-
-        const prefixes = {
-          PKR: "PKR ",
-          USD: "$",
-          AED: "AED ",
-          GBP: "\u00A3",
-          EUR: "\u20AC"
-        };
-        const prefix = prefixes[currencyCode] || (currencyCode + " ");
-        return sign + prefix + absDollars;
-      }
-
-      function todayIso() {
-        const now = new Date();
-        const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, "0");
-        const dd = String(now.getDate()).padStart(2, "0");
-        return yyyy + "-" + mm + "-" + dd;
-      }
-
-      function plusDaysIso(days) {
-        const d = new Date();
-        d.setDate(d.getDate() + days);
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        return yyyy + "-" + mm + "-" + dd;
-      }
-
-      function formatReadableDate(iso) {
-        if (!iso) return "\u2014";
-        const parts = iso.split("-");
-        if (parts.length !== 3) return iso;
-        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        if (Number.isNaN(dt.getTime())) return iso;
-        return dt.toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
-        });
-      }
-
-      // Clean blank document with NO pre-filled ghost math
-      function createBlankDocument() {
-        return {
-          docType: "Quotation",
-          docNumber: "",
-          currency: "PKR",
-          issueDate: todayIso(),
-          dueDate: "",
-          senderName: "",
-          senderContact: "",
-          clientName: "",
-          clientContact: "",
-          discountPercent: "",
-          taxPercent: "",
-          extraFee: "",
-          paymentNotes: "",
-          signatoryLabel: "Authorized Signature / Stamp",
-          items: []
-        };
-      }
-
-      // Optional sample data loaded only on request
-      function createSampleDocument() {
-        return {
-          docType: "Quotation",
-          docNumber: "QT-2026-018",
-          currency: "PKR",
-          issueDate: todayIso(),
-          dueDate: plusDaysIso(14),
-          senderName: "Noor & Co. Design Practice",
-          senderContact: "hello@noordesign.pk \u2022 +92 300 5550192\nClifton, Karachi",
-          clientName: "Zaitoon Specialty Foods",
-          clientContact: "procurement@zaitoonfoods.pk\nKorangi Industrial Area, Karachi",
-          discountPercent: "5",
-          taxPercent: "0",
-          extraFee: "0",
-          paymentNotes: "50% advance upon approval; balance due upon delivery.\nBank Transfer: Meezan Bank \u2022 IBAN PK36MEZN0001234567890123",
-          signatoryLabel: "Authorized Signature / Stamp",
-          items: [
-            {
-              id: "sample-1",
-              description: "Brand Identity & Packaging Guidelines",
-              note: "Primary logo lockups, color palette, and box dieline system",
-              qty: "1",
-              unitPrice: "35000"
-            },
-            {
-              id: "sample-2",
-              description: "Catalog & Product Photography Retouching",
-              note: "25 edited product images ready for web and print",
-              qty: "25",
-              unitPrice: "600"
-            }
-          ]
-        };
-      }
-
-      // Clone document safely
-      function cloneDoc(doc) {
-        return JSON.parse(JSON.stringify(doc));
-      }
-
-      // Application state
-      let docState = createBlankDocument();
-      let activePage = "details";
-      let previewZoom = 100;
-      let uidCounter = 100;
-      let toastTimeout = null;
-
-      // DOM elements
-      const statusToast = document.getElementById("statusToast");
-      const menuToggleBtn = document.getElementById("menuToggleBtn");
-      const sideMenu = document.getElementById("sideMenu");
-      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
-      const navButtons = document.querySelectorAll(".nav-item-btn");
-      const pageViews = document.querySelectorAll(".page-view");
-      const gotoButtons = document.querySelectorAll("[data-goto]");
-      const quickPreviewBtn = document.getElementById("quickPreviewBtn");
-      const headerPrintBtn = document.getElementById("headerPrintBtn");
-
-      // Sidebar summary refs
-      const navItemsCount = document.getElementById("navItemsCount");
-      const navDraftsCount = document.getElementById("navDraftsCount");
-      const sideDocType = document.getElementById("sideDocType");
-      const sideSubtotal = document.getElementById("sideSubtotal");
-      const sideGrandLabel = document.getElementById("sideGrandLabel");
-      const sideGrandTotal = document.getElementById("sideGrandTotal");
-
-      // Page 1: Document & Parties refs
-      const docTypeBtns = document.querySelectorAll(".doc-type-btn");
-      const currencySelect = document.getElementById("currencySelect");
-      const docNumberInput = document.getElementById("docNumber");
-      const issueDateInput = document.getElementById("issueDate");
-      const dueDateInput = document.getElementById("dueDate");
-      const dueDateLabel = document.getElementById("dueDateLabel");
-      const clientCardHeading = document.getElementById("clientCardHeading");
-      const senderNameInput = document.getElementById("senderName");
-      const senderContactInput = document.getElementById("senderContact");
-      const clientNameInput = document.getElementById("clientName");
-      const clientContactInput = document.getElementById("clientContact");
-
-      // Page 2: Line Items refs
-      const addLineItemBtn = document.getElementById("addLineItemBtn");
-      const clearAllItemsBtn = document.getElementById("clearAllItemsBtn");
-      const lineItemsContainer = document.getElementById("lineItemsContainer");
-      const itemsCountSummary = document.getElementById("itemsCountSummary");
-      const itemsPageSubtotal = document.getElementById("itemsPageSubtotal");
-
-      // Page 3: Adjustments & Terms refs
-      const discountPercentInput = document.getElementById("discountPercentInput");
-      const taxPercentInput = document.getElementById("taxPercentInput");
-      const extraFeeInput = document.getElementById("extraFeeInput");
-      const adjSubtotal = document.getElementById("adjSubtotal");
-      const adjDiscountLabel = document.getElementById("adjDiscountLabel");
-      const adjDiscountVal = document.getElementById("adjDiscountVal");
-      const adjTaxLabel = document.getElementById("adjTaxLabel");
-      const adjTaxVal = document.getElementById("adjTaxVal");
-      const adjFeeVal = document.getElementById("adjFeeVal");
-      const adjGrandLabel = document.getElementById("adjGrandLabel");
-      const adjGrandVal = document.getElementById("adjGrandVal");
-      const paymentNotesInput = document.getElementById("paymentNotesInput");
-      const signatoryLabelInput = document.getElementById("signatoryLabelInput");
-
-      // Page 4: Live Preview refs
-      const previewCopyBtn = document.getElementById("previewCopyBtn");
-      const previewPrintBtn = document.getElementById("previewPrintBtn");
-      const previewToolbarDocType = document.getElementById("previewToolbarDocType");
-      const previewToolbarDocNum = document.getElementById("previewToolbarDocNum");
-      const zoomOutBtn = document.getElementById("zoomOutBtn");
-      const zoomInBtn = document.getElementById("zoomInBtn");
-      const zoomResetBtn = document.getElementById("zoomResetBtn");
-      const zoomPercentLabel = document.getElementById("zoomPercentLabel");
-      const a4ScaleBox = document.getElementById("a4ScaleBox");
-
-      const prevSenderName = document.getElementById("prevSenderName");
-      const prevSenderContact = document.getElementById("prevSenderContact");
-      const prevDocType = document.getElementById("prevDocType");
-      const prevDocNumLabel = document.getElementById("prevDocNumLabel");
-      const prevDocNumber = document.getElementById("prevDocNumber");
-      const prevIssueDate = document.getElementById("prevIssueDate");
-      const prevDueLabel = document.getElementById("prevDueLabel");
-      const prevDueDate = document.getElementById("prevDueDate");
-      const prevPartyEyebrow = document.getElementById("prevPartyEyebrow");
-      const prevClientName = document.getElementById("prevClientName");
-      const prevClientContact = document.getElementById("prevClientContact");
-      const prevCalloutLabel = document.getElementById("prevCalloutLabel");
-      const prevCalloutAmount = document.getElementById("prevCalloutAmount");
-      const prevItemsTbody = document.getElementById("prevItemsTbody");
-      const prevSubtotal = document.getElementById("prevSubtotal");
-      const prevDiscountLine = document.getElementById("prevDiscountLine");
-      const prevDiscountLabel = document.getElementById("prevDiscountLabel");
-      const prevDiscountAmount = document.getElementById("prevDiscountAmount");
-      const prevTaxLine = document.getElementById("prevTaxLine");
-      const prevTaxLabel = document.getElementById("prevTaxLabel");
-      const prevTaxAmount = document.getElementById("prevTaxAmount");
-      const prevFeeLine = document.getElementById("prevFeeLine");
-      const prevFeeAmount = document.getElementById("prevFeeAmount");
-      const prevGrandLabel = document.getElementById("prevGrandLabel");
-      const prevGrandTotal = document.getElementById("prevGrandTotal");
-      const prevNotes = document.getElementById("prevNotes");
-      const prevSignatoryLabel = document.getElementById("prevSignatoryLabel");
-
-      // Page 5: Drafts & Reset refs
-      const startBlankBtn = document.getElementById("startBlankBtn");
-      const loadSampleBtn = document.getElementById("loadSampleBtn");
-      const draftTitleInput = document.getElementById("draftTitleInput");
-      const saveDraftBtn = document.getElementById("saveDraftBtn");
-      const savedDraftsList = document.getElementById("savedDraftsList");
-
-      function showToast(msg, isError) {
-        if (!statusToast) return;
-        statusToast.textContent = msg;
-        statusToast.classList.toggle("error", Boolean(isError));
-        statusToast.classList.add("visible");
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          statusToast.classList.remove("visible");
-        }, 2500);
-      }
-
-      // Persist working state gently to localStorage
-      function persistCurrentState() {
-        try {
-          localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(docState));
-        } catch {
-          // Ignore storage quota errors in restricted environments
-        }
-      }
-
-      function loadPersistedState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_ACTIVE_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object" && Array.isArray(parsed.items)) {
-            return Object.assign(createBlankDocument(), parsed);
-          }
-        } catch {
-          // Fallback to clean blank document
-        }
-        return null;
-      }
-
-      function getSavedDrafts() {
-        try {
-          const raw = localStorage.getItem(STORAGE_DRAFTS_KEY);
-          if (!raw) return [];
-          const list = JSON.parse(raw);
-          return Array.isArray(list) ? list : [];
-        } catch {
-          return [];
-        }
-      }
-
-      function setSavedDrafts(list) {
-        try {
-          localStorage.setItem(STORAGE_DRAFTS_KEY, JSON.stringify(list));
-        } catch {
-          showToast("Could not save draft in browser storage", true);
-        }
-        navDraftsCount.textContent = String(list.length);
-      }
-
-      // Compute exact line amount in cents strictly from entered qty & unitPrice
-      function computeLineCents(item) {
-        const qtyRaw = item.qty === "" || item.qty === null || item.qty === undefined ? 0 : parseFloat(item.qty);
-        const qty = Number.isFinite(qtyRaw) && qtyRaw > 0 ? qtyRaw : 0;
-        const unitCents = Math.max(0, toCents(item.unitPrice));
-        return Math.round(qty * unitCents);
-      }
-
-      // Compute all totals in exact integer cents
-      function computeDocumentTotals() {
-        const subtotalCents = docState.items.reduce((acc, item) => acc + computeLineCents(item), 0);
-
-        const discRaw = parseFloat(docState.discountPercent);
-        const discountPct = Number.isFinite(discRaw) ? Math.min(100, Math.max(0, discRaw)) : 0;
-
-        const taxRaw = parseFloat(docState.taxPercent);
-        const taxPct = Number.isFinite(taxRaw) ? Math.min(100, Math.max(0, taxRaw)) : 0;
-
-        const feeCents = Math.max(0, toCents(docState.extraFee));
-
-        // Exact rounded percentage math
-        const discountCents = Math.round((subtotalCents * discountPct) / 100);
-        const discountedSubtotalCents = Math.max(0, subtotalCents - discountCents);
-        const taxCents = Math.round((discountedSubtotalCents * taxPct) / 100);
-        const grandTotalCents = discountedSubtotalCents + taxCents + feeCents;
-
-        return {
-          subtotalCents,
-          discountPct,
-          discountCents,
-          taxPct,
-          taxCents,
-          feeCents,
-          grandTotalCents
-        };
-      }
-
-      // =======================================================================
-      // SIDE MENU & PAGE VIEW SWITCHING
-      // =======================================================================
-      function isMobileOrTablet() {
-        return window.innerWidth <= 1024;
-      }
-
-      function closeMobileDrawer() {
-        sideMenu.classList.remove("drawer-open");
-        sidebarBackdrop.classList.remove("open");
-        if (isMobileOrTablet()) {
-          menuToggleBtn.setAttribute("aria-expanded", "false");
-        }
-      }
-
-      function toggleMenu() {
-        if (isMobileOrTablet()) {
-          const isOpen = sideMenu.classList.toggle("drawer-open");
-          sidebarBackdrop.classList.toggle("open", isOpen);
-          menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
-        } else {
-          const collapsed = document.body.classList.toggle("sidebar-collapsed");
-          menuToggleBtn.setAttribute("aria-expanded", String(!collapsed));
-          applyPreviewZoom();
-        }
-      }
-
-      function navigateToPage(pageKey) {
-        const validPages = ["details", "items", "adjustments", "preview", "drafts"];
-        if (!validPages.includes(pageKey)) return;
-
-        activePage = pageKey;
-
-        pageViews.forEach((view) => {
-          view.classList.toggle("active", view.id === "view-" + pageKey);
-        });
-
-        navButtons.forEach((btn) => {
-          const isActive = btn.dataset.page === pageKey;
-          btn.classList.toggle("active", isActive);
-          btn.setAttribute("aria-selected", String(isActive));
-        });
-
-        if (isMobileOrTablet()) {
-          closeMobileDrawer();
+          return {
+            docType: "Quotation",
+            docNumber: "QT-2026-014",
+            currency: "PKR",
+            issueDate: toIsoDate(today),
+            dueDate: toIsoDate(nextTwoWeeks),
+            senderName: "Amina Tariq Web & Brand Studio",
+            senderContact: "hello@aminastudio.pk • +92 300 8421905\nClifton Block 4, Karachi, Pakistan",
+            clientName: "Mehran Roastery & Bakehouse",
+            clientContact: "Attn: Salman Siddiqui • orders@mehranroastery.pk\nSMCHS, Karachi",
+            discountPercent: 5,
+            taxPercent: 0,
+            paymentNotes: "50% advance upon project confirmation; remaining 50% upon final launch.\nBank Transfer: Meezan Bank • IBAN PK36MEZN0001234567890123\nThis quotation remains valid for 14 days from the issue date.",
+            items: [
+              {
+                id: "item-1",
+                description: "Responsive Business Website Design & Single-Page Build",
+                qty: 1,
+                price: 45000
+              },
+              {
+                id: "item-2",
+                description: "Interactive Menu & WhatsApp Order Summary Module",
+                qty: 1,
+                price: 18000
+              },
+              {
+                id: "item-3",
+                description: "Copywriting Polish, Speed Optimization & Deployment Setup",
+                qty: 1,
+                price: 12000
+              }
+            ]
+          };
         }
 
-        if (pageKey === "preview") {
-          renderLivePreview();
-          applyPreviewZoom();
-        } else if (pageKey === "drafts") {
-          renderDraftsList();
+        let state = getDefaultState();
+        let itemCounter = 4;
+
+        // DOM References
+        const toggleButtons = document.querySelectorAll(".toggle-btn");
+        const docNumberInput = document.getElementById("docNumber");
+        const currencySelect = document.getElementById("currencySelect");
+        const issueDateInput = document.getElementById("issueDate");
+        const dueDateInput = document.getElementById("dueDate");
+        const dueDateLabel = document.getElementById("dueDateLabel");
+        const senderNameInput = document.getElementById("senderName");
+        const senderContactInput = document.getElementById("senderContact");
+        const clientNameInput = document.getElementById("clientName");
+        const clientContactInput = document.getElementById("clientContact");
+        const itemsContainer = document.getElementById("itemsContainer");
+        const itemCountBadge = document.getElementById("itemCountBadge");
+        const addItemBtn = document.getElementById("addItemBtn");
+        const discountInput = document.getElementById("discountPercent");
+        const taxInput = document.getElementById("taxPercent");
+        const paymentNotesInput = document.getElementById("paymentNotes");
+
+        // Preview DOM References
+        const prevSenderName = document.getElementById("prevSenderName");
+        const prevSenderContact = document.getElementById("prevSenderContact");
+        const prevDocType = document.getElementById("prevDocType");
+        const prevDocNumLabel = document.getElementById("prevDocNumLabel");
+        const prevDocNumber = document.getElementById("prevDocNumber");
+        const prevIssueDate = document.getElementById("prevIssueDate");
+        const prevDueLabel = document.getElementById("prevDueLabel");
+        const prevDueDate = document.getElementById("prevDueDate");
+        const prevPartyEyebrow = document.getElementById("prevPartyEyebrow");
+        const prevClientName = document.getElementById("prevClientName");
+        const prevClientContact = document.getElementById("prevClientContact");
+        const prevCalloutLabel = document.getElementById("prevCalloutLabel");
+        const prevCalloutTotal = document.getElementById("prevCalloutTotal");
+        const prevItemsBody = document.getElementById("prevItemsBody");
+        const prevSubtotal = document.getElementById("prevSubtotal");
+        const prevDiscountRow = document.getElementById("prevDiscountRow");
+        const prevDiscountLabel = document.getElementById("prevDiscountLabel");
+        const prevDiscountAmount = document.getElementById("prevDiscountAmount");
+        const prevTaxRow = document.getElementById("prevTaxRow");
+        const prevTaxLabel = document.getElementById("prevTaxLabel");
+        const prevTaxAmount = document.getElementById("prevTaxAmount");
+        const prevGrandLabel = document.getElementById("prevGrandLabel");
+        const prevGrandTotal = document.getElementById("prevGrandTotal");
+        const prevNotes = document.getElementById("prevNotes");
+
+        // Header Action Buttons
+        const resetSampleBtn = document.getElementById("resetSampleBtn");
+        const copySummaryBtn = document.getElementById("copySummaryBtn");
+        const printPdfBtn = document.getElementById("printPdfBtn");
+        const statusToast = document.getElementById("statusToast");
+
+        let toastTimer = null;
+
+        function showStatus(message) {
+          if (!statusToast) return;
+          statusToast.textContent = message;
+          statusToast.classList.add("visible");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            statusToast.classList.remove("visible");
+          }, 2400);
         }
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function applyPreviewZoom() {
-        const scale = previewZoom / 100;
-        a4ScaleBox.style.transform = "scale(" + scale + ")";
-        zoomPercentLabel.textContent = previewZoom + "%";
-      }
-
-      // =======================================================================
-      // RENDERING INPUTS, LINE ITEMS, ADJUSTMENTS, SIDEBAR & PREVIEW
-      // =======================================================================
-      function syncFormFieldsFromState() {
-        const isInvoice = docState.docType === "Invoice";
-
-        docTypeBtns.forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.docType === docState.docType);
-        });
-
-        dueDateLabel.textContent = isInvoice ? "Payment Due Date" : "Valid Until Date";
-        clientCardHeading.textContent = isInvoice ? "Bill To (Client)" : "Prepared For (Client)";
-
-        currencySelect.value = docState.currency;
-        docNumberInput.value = docState.docNumber;
-        issueDateInput.value = docState.issueDate;
-        dueDateInput.value = docState.dueDate;
-        senderNameInput.value = docState.senderName;
-        senderContactInput.value = docState.senderContact;
-        clientNameInput.value = docState.clientName;
-        clientContactInput.value = docState.clientContact;
-
-        discountPercentInput.value = docState.discountPercent;
-        taxPercentInput.value = docState.taxPercent;
-        extraFeeInput.value = docState.extraFee;
-        paymentNotesInput.value = docState.paymentNotes;
-        signatoryLabelInput.value = docState.signatoryLabel;
-      }
-
-      // Render editable line items on the Line Items page (with NO auto-filled values)
-      function renderLineItemsEditor() {
-        lineItemsContainer.innerHTML = "";
-        navItemsCount.textContent = String(docState.items.length);
-        itemsCountSummary.textContent = String(docState.items.length);
-
-        if (docState.items.length === 0) {
-          const emptyBox = document.createElement("div");
-          emptyBox.className = "empty-items-box";
-          emptyBox.innerHTML = "<p>No line items yet. Add an item to enter its description, quantity, and unit price manually.</p>";
-
-          const emptyAddBtn = document.createElement("button");
-          emptyAddBtn.type = "button";
-          emptyAddBtn.className = "btn btn-primary btn-sm";
-          emptyAddBtn.textContent = "+ Add First Line Item";
-          emptyAddBtn.addEventListener("click", handleAddLineItem);
-
-          emptyBox.appendChild(emptyAddBtn);
-          lineItemsContainer.appendChild(emptyBox);
-          return;
-        }
-
-        docState.items.forEach((item, index) => {
-          const card = document.createElement("div");
-          card.className = "line-item-card";
-
-          const topBar = document.createElement("div");
-          topBar.className = "line-item-top";
-
-          const badge = document.createElement("span");
-          badge.className = "line-item-index";
-          badge.textContent = "Item #" + (index + 1);
-
-          const removeBtn = document.createElement("button");
-          removeBtn.type = "button";
-          removeBtn.className = "btn btn-danger-soft btn-sm";
-          removeBtn.textContent = "Remove";
-          removeBtn.setAttribute("aria-label", "Remove item " + (index + 1));
-          removeBtn.addEventListener("click", () => {
-            docState.items = docState.items.filter((entry) => entry.id !== item.id);
-            renderLineItemsEditor();
-            refreshAllCalculationsAndPreview();
+        // Format currency cleanly with code/symbol
+        function formatMoney(amount, currencyCode) {
+          const safeVal = Number.isFinite(amount) ? amount : 0;
+          const formattedNumber = safeVal.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
           });
 
-          topBar.appendChild(badge);
-          topBar.appendChild(removeBtn);
-
-          const fieldsGrid = document.createElement("div");
-          fieldsGrid.className = "line-item-fields";
-
-          // Description & optional note
-          const descCol = document.createElement("div");
-          descCol.className = "desc-col";
-          descCol.style.display = "flex";
-          descCol.style.flexDirection = "column";
-          descCol.style.gap = "8px";
-
-          const descField = document.createElement("div");
-          descField.className = "field";
-          const descLabel = document.createElement("label");
-          descLabel.textContent = "Item Description";
-          const descInput = document.createElement("input");
-          descInput.type = "text";
-          descInput.placeholder = "Enter item or service name";
-          descInput.value = item.description || "";
-          descInput.addEventListener("input", (e) => {
-            item.description = e.target.value;
-            persistCurrentState();
-            renderLivePreview();
-          });
-          descField.appendChild(descLabel);
-          descField.appendChild(descInput);
-
-          const noteField = document.createElement("div");
-          noteField.className = "field";
-          const noteLabel = document.createElement("label");
-          noteLabel.textContent = "Optional Item Detail / Spec";
-          const noteInput = document.createElement("input");
-          noteInput.type = "text";
-          noteInput.placeholder = "Optional notes or specifications";
-          noteInput.value = item.note || "";
-          noteInput.addEventListener("input", (e) => {
-            item.note = e.target.value;
-            persistCurrentState();
-            renderLivePreview();
-          });
-          noteField.appendChild(noteLabel);
-          noteField.appendChild(noteInput);
-
-          descCol.appendChild(descField);
-          descCol.appendChild(noteField);
-
-          // Quantity field (strictly user-typed; empty stays empty)
-          const qtyField = document.createElement("div");
-          qtyField.className = "field";
-          const qtyLabel = document.createElement("label");
-          qtyLabel.textContent = "Quantity";
-          const qtyInput = document.createElement("input");
-          qtyInput.type = "number";
-          qtyInput.min = "0";
-          qtyInput.step = "any";
-          qtyInput.placeholder = "0";
-          qtyInput.className = "tabular-nums";
-          qtyInput.value = item.qty;
-
-          // Unit Price field (strictly user-typed; empty stays empty)
-          const priceField = document.createElement("div");
-          priceField.className = "field";
-          const priceLabel = document.createElement("label");
-          priceLabel.textContent = "Unit Price";
-          const priceInput = document.createElement("input");
-          priceInput.type = "number";
-          priceInput.min = "0";
-          priceInput.step = "0.01";
-          priceInput.placeholder = "0.00";
-          priceInput.className = "tabular-nums";
-          priceInput.value = item.unitPrice;
-
-          // Computed line total readout
-          const totalField = document.createElement("div");
-          totalField.className = "field";
-          const totalLabel = document.createElement("label");
-          totalLabel.textContent = "Line Amount";
-          const totalBox = document.createElement("div");
-          totalBox.className = "line-total-readout tabular-nums";
-          totalBox.textContent = formatCents(computeLineCents(item), docState.currency);
-
-          qtyInput.addEventListener("input", (e) => {
-            item.qty = e.target.value;
-            totalBox.textContent = formatCents(computeLineCents(item), docState.currency);
-            refreshAllCalculationsAndPreview();
-          });
-
-          priceInput.addEventListener("input", (e) => {
-            item.unitPrice = e.target.value;
-            totalBox.textContent = formatCents(computeLineCents(item), docState.currency);
-            refreshAllCalculationsAndPreview();
-          });
-
-          qtyField.appendChild(qtyLabel);
-          qtyField.appendChild(qtyInput);
-
-          priceField.appendChild(priceLabel);
-          priceField.appendChild(priceInput);
-
-          totalField.appendChild(totalLabel);
-          totalField.appendChild(totalBox);
-
-          fieldsGrid.appendChild(descCol);
-          fieldsGrid.appendChild(qtyField);
-          fieldsGrid.appendChild(priceField);
-          fieldsGrid.appendChild(totalField);
-
-          card.appendChild(topBar);
-          card.appendChild(fieldsGrid);
-          lineItemsContainer.appendChild(card);
-        });
-      }
-
-      // Render sidebar snapshot, items subtotal, adjustments summary, and A4 Live Preview
-      function refreshAllCalculationsAndPreview() {
-        persistCurrentState();
-        const totals = computeDocumentTotals();
-        const isInvoice = docState.docType === "Invoice";
-        const cur = docState.currency;
-
-        // Sidebar snapshot
-        sideDocType.textContent = docState.docType;
-        sideSubtotal.textContent = formatCents(totals.subtotalCents, cur);
-        sideGrandLabel.textContent = isInvoice ? "Total Due" : "Total Quoted";
-        sideGrandTotal.textContent = formatCents(totals.grandTotalCents, cur);
-
-        // Items page subtotal
-        itemsPageSubtotal.textContent = formatCents(totals.subtotalCents, cur);
-
-        // Adjustments page summary
-        adjSubtotal.textContent = formatCents(totals.subtotalCents, cur);
-        adjDiscountLabel.textContent = "Discount (" + totals.discountPct + "%)";
-        adjDiscountVal.textContent = "- " + formatCents(totals.discountCents, cur);
-        adjTaxLabel.textContent = "Tax / GST (" + totals.taxPct + "%)";
-        adjTaxVal.textContent = "+ " + formatCents(totals.taxCents, cur);
-        adjFeeVal.textContent = "+ " + formatCents(totals.feeCents, cur);
-        adjGrandLabel.textContent = isInvoice ? "Total Due" : "Total Quoted";
-        adjGrandVal.textContent = formatCents(totals.grandTotalCents, cur);
-
-        renderLivePreview(totals);
-      }
-
-      function renderLivePreview(precomputedTotals) {
-        const totals = precomputedTotals || computeDocumentTotals();
-        const isInvoice = docState.docType === "Invoice";
-        const cur = docState.currency;
-
-        previewToolbarDocType.textContent = docState.docType;
-        previewToolbarDocNum.textContent = docState.docNumber.trim() || "No Number";
-
-        prevSenderName.textContent = docState.senderName.trim() || "Business / Studio Name";
-        prevSenderContact.textContent = docState.senderContact.trim() || "";
-
-        prevDocType.textContent = docState.docType.toUpperCase();
-        prevDocNumLabel.textContent = isInvoice ? "Invoice #:" : "Quote #:";
-        prevDocNumber.textContent = docState.docNumber.trim() || "\u2014";
-        prevIssueDate.textContent = formatReadableDate(docState.issueDate);
-        prevDueLabel.textContent = isInvoice ? "Due Date:" : "Valid Until:";
-        prevDueDate.textContent = formatReadableDate(docState.dueDate);
-
-        prevPartyEyebrow.textContent = isInvoice ? "Bill To" : "Prepared For";
-        prevClientName.textContent = docState.clientName.trim() || "Client Name";
-        prevClientContact.textContent = docState.clientContact.trim() || "";
-
-        prevCalloutLabel.textContent = isInvoice ? "Amount Due" : "Total Quoted";
-        prevCalloutAmount.textContent = formatCents(totals.grandTotalCents, cur);
-
-        prevItemsTbody.innerHTML = "";
-        if (docState.items.length === 0) {
-          const tr = document.createElement("tr");
-          const td = document.createElement("td");
-          td.colSpan = 4;
-          td.className = "empty-row-cell";
-          td.textContent = "No line items added yet.";
-          tr.appendChild(td);
-          prevItemsTbody.appendChild(tr);
-        } else {
-          docState.items.forEach((item, idx) => {
-            const tr = document.createElement("tr");
-            const qtyVal = item.qty === "" || item.qty === null || item.qty === undefined ? 0 : parseFloat(item.qty);
-            const qtyDisplay = Number.isFinite(qtyVal) && qtyVal > 0 ? String(qtyVal) : "0";
-            const unitCents = Math.max(0, toCents(item.unitPrice));
-            const lineCents = computeLineCents(item);
-
-            const tdDesc = document.createElement("td");
-            const titleSpan = document.createElement("span");
-            titleSpan.textContent = (item.description && item.description.trim()) || ("Item " + (idx + 1));
-            tdDesc.appendChild(titleSpan);
-
-            if (item.note && item.note.trim()) {
-              const noteSpan = document.createElement("span");
-              noteSpan.className = "doc-item-note";
-              noteSpan.textContent = item.note.trim();
-              tdDesc.appendChild(noteSpan);
-            }
-
-            const tdQty = document.createElement("td");
-            tdQty.className = "center";
-            tdQty.textContent = qtyDisplay;
-
-            const tdUnit = document.createElement("td");
-            tdUnit.className = "num";
-            tdUnit.textContent = formatCents(unitCents, cur);
-
-            const tdLine = document.createElement("td");
-            tdLine.className = "num";
-            tdLine.style.fontWeight = "600";
-            tdLine.textContent = formatCents(lineCents, cur);
-
-            tr.appendChild(tdDesc);
-            tr.appendChild(tdQty);
-            tr.appendChild(tdUnit);
-            tr.appendChild(tdLine);
-            prevItemsTbody.appendChild(tr);
-          });
+          const symbols = {
+            PKR: "PKR ",
+            USD: "$",
+            AED: "AED ",
+            GBP: "\u00A3"
+          };
+          const prefix = symbols[currencyCode] || (currencyCode + " ");
+          return prefix + formattedNumber;
         }
 
-        prevSubtotal.textContent = formatCents(totals.subtotalCents, cur);
-
-        prevDiscountLine.style.display = totals.discountCents > 0 ? "flex" : "none";
-        prevDiscountLabel.textContent = "Discount (" + totals.discountPct + "%)";
-        prevDiscountAmount.textContent = "- " + formatCents(totals.discountCents, cur);
-
-        prevTaxLine.style.display = totals.taxCents > 0 ? "flex" : "none";
-        prevTaxLabel.textContent = "Tax / GST (" + totals.taxPct + "%)";
-        prevTaxAmount.textContent = "+ " + formatCents(totals.taxCents, cur);
-
-        prevFeeLine.style.display = totals.feeCents > 0 ? "flex" : "none";
-        prevFeeAmount.textContent = "+ " + formatCents(totals.feeCents, cur);
-
-        prevGrandLabel.textContent = isInvoice ? "Total Due" : "Total Quoted";
-        prevGrandTotal.textContent = formatCents(totals.grandTotalCents, cur);
-
-        prevNotes.textContent = docState.paymentNotes.trim() || "";
-        prevSignatoryLabel.textContent = docState.signatoryLabel.trim() || "Authorized Signature / Stamp";
-      }
-
-      // =======================================================================
-      // DRAFTS MANAGEMENT & BLANK / SAMPLE MODES
-      // =======================================================================
-      function renderDraftsList() {
-        const drafts = getSavedDrafts();
-        navDraftsCount.textContent = String(drafts.length);
-        savedDraftsList.innerHTML = "";
-
-        if (drafts.length === 0) {
-          const empty = document.createElement("p");
-          empty.style.fontSize = "0.88rem";
-          empty.style.color = "var(--muted)";
-          empty.textContent = "No saved drafts yet. Enter a label above and click 'Save Current Draft'.";
-          savedDraftsList.appendChild(empty);
-          return;
-        }
-
-        drafts.forEach((draft) => {
-          const row = document.createElement("div");
-          row.className = "draft-row";
-
-          const meta = document.createElement("div");
-          meta.className = "draft-meta";
-
-          const titleEl = document.createElement("span");
-          titleEl.className = "draft-name";
-          titleEl.textContent = draft.title || "Untitled Draft";
-
-          const subEl = document.createElement("span");
-          subEl.className = "draft-sub";
-          const dType = (draft.data && draft.data.docType) || "Document";
-          const dNum = (draft.data && draft.data.docNumber) ? " #" + draft.data.docNumber : "";
-          subEl.textContent = dType + dNum + (draft.savedAt ? " \u2022 Saved " + draft.savedAt : "");
-
-          meta.appendChild(titleEl);
-          meta.appendChild(subEl);
-
-          const actions = document.createElement("div");
-          actions.className = "draft-actions";
-
-          const loadBtn = document.createElement("button");
-          loadBtn.type = "button";
-          loadBtn.className = "btn btn-outline-accent btn-sm";
-          loadBtn.textContent = "Load";
-          loadBtn.addEventListener("click", () => {
-            docState = Object.assign(createBlankDocument(), cloneDoc(draft.data));
-            syncFormFieldsFromState();
-            renderLineItemsEditor();
-            refreshAllCalculationsAndPreview();
-            showToast("Loaded draft: " + (draft.title || "Draft"));
-            navigateToPage("details");
-          });
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn btn-danger-soft btn-sm";
-          delBtn.textContent = "Delete";
-          delBtn.addEventListener("click", () => {
-            const nextList = getSavedDrafts().filter((item) => item.id !== draft.id);
-            setSavedDrafts(nextList);
-            renderDraftsList();
-            showToast("Draft deleted");
-          });
-
-          actions.appendChild(loadBtn);
-          actions.appendChild(delBtn);
-
-          row.appendChild(meta);
-          row.appendChild(actions);
-          savedDraftsList.appendChild(row);
-        });
-      }
-
-      // =======================================================================
-      // SUMMARY TEXT EXPORT & CLIPBOARD
-      // =======================================================================
-      function buildPlainTextSummary() {
-        const totals = computeDocumentTotals();
-        const isInvoice = docState.docType === "Invoice";
-        const cur = docState.currency;
-
-        const lines = [
-          docState.docType.toUpperCase() + (docState.docNumber.trim() ? " (" + docState.docNumber.trim() + ")" : ""),
-          docState.senderName.trim() ? "From: " + docState.senderName.trim() : "",
-          docState.clientName.trim() ? (isInvoice ? "Bill To: " : "Prepared For: ") + docState.clientName.trim() : "",
-          "Issue Date: " + formatReadableDate(docState.issueDate),
-          "----------------------------------------"
-        ].filter(Boolean);
-
-        docState.items.forEach((item, idx) => {
-          const qtyVal = item.qty === "" || item.qty === null || item.qty === undefined ? 0 : parseFloat(item.qty);
-          const qty = Number.isFinite(qtyVal) && qtyVal > 0 ? qtyVal : 0;
-          const unitCents = Math.max(0, toCents(item.unitPrice));
-          const lineCents = computeLineCents(item);
-          const desc = (item.description && item.description.trim()) || ("Item " + (idx + 1));
-          lines.push((idx + 1) + ". " + desc + " (" + qty + " x " + formatCents(unitCents, cur) + ") = " + formatCents(lineCents, cur));
-        });
-
-        lines.push("----------------------------------------");
-        lines.push("Subtotal: " + formatCents(totals.subtotalCents, cur));
-        if (totals.discountCents > 0) {
-          lines.push("Discount (" + totals.discountPct + "%): -" + formatCents(totals.discountCents, cur));
-        }
-        if (totals.taxCents > 0) {
-          lines.push("Tax / GST (" + totals.taxPct + "%): +" + formatCents(totals.taxCents, cur));
-        }
-        if (totals.feeCents > 0) {
-          lines.push("Additional Fee / Shipping: +" + formatCents(totals.feeCents, cur));
-        }
-        lines.push((isInvoice ? "TOTAL DUE: " : "TOTAL QUOTED: ") + formatCents(totals.grandTotalCents, cur));
-
-        if (docState.paymentNotes.trim()) {
-          lines.push("\nTerms & Notes:\n" + docState.paymentNotes.trim());
-        }
-
-        return lines.join("\n");
-      }
-
-      function copyToClipboard(text) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          return navigator.clipboard.writeText(text).catch(() => execCopyFallback(text));
-        }
-        return Promise.resolve(execCopyFallback(text));
-      }
-
-      function execCopyFallback(text) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          return Boolean(ok);
-        } catch {
-          return false;
-        }
-      }
-
-      // =======================================================================
-      // EVENT LISTENERS
-      // =======================================================================
-      function handleAddLineItem() {
-        // New rows start clean/blank with zero automatic/pre-filled math surprises
-        docState.items.push({
-          id: "item-" + (++uidCounter),
-          description: "",
-          note: "",
-          qty: "",
-          unitPrice: ""
-        });
-        renderLineItemsEditor();
-        refreshAllCalculationsAndPreview();
-
-        const cards = lineItemsContainer.querySelectorAll(".line-item-card");
-        if (cards.length > 0) {
-          const firstInput = cards[cards.length - 1].querySelector("input[type='text']");
-          if (firstInput) firstInput.focus();
-        }
-      }
-
-      menuToggleBtn.addEventListener("click", toggleMenu);
-      sidebarBackdrop.addEventListener("click", closeMobileDrawer);
-
-      navButtons.forEach((btn) => {
-        btn.addEventListener("click", () => navigateToPage(btn.dataset.page));
-      });
-
-      gotoButtons.forEach((btn) => {
-        btn.addEventListener("click", () => navigateToPage(btn.dataset.goto));
-      });
-
-      quickPreviewBtn.addEventListener("click", () => navigateToPage("preview"));
-      previewCopyBtn.addEventListener("click", async () => {
-        const ok = await copyToClipboard(buildPlainTextSummary());
-        showToast(ok ? "Summary copied to clipboard" : "Copy not supported in browser", !ok);
-      });
-
-      function triggerPrint() {
-        if (activePage !== "preview") {
-          navigateToPage("preview");
-        }
-        renderLivePreview();
-        setTimeout(() => {
-          window.print();
-        }, 80);
-      }
-
-      headerPrintBtn.addEventListener("click", triggerPrint);
-      previewPrintBtn.addEventListener("click", triggerPrint);
-
-      // Zoom controls on Live Preview
-      zoomOutBtn.addEventListener("click", () => {
-        previewZoom = Math.max(60, previewZoom - 10);
-        applyPreviewZoom();
-      });
-
-      zoomInBtn.addEventListener("click", () => {
-        previewZoom = Math.min(120, previewZoom + 10);
-        applyPreviewZoom();
-      });
-
-      zoomResetBtn.addEventListener("click", () => {
-        previewZoom = window.innerWidth < 640 ? 90 : 100;
-        applyPreviewZoom();
-      });
-
-      // Document & Parties listeners
-      docTypeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const nextType = btn.dataset.docType;
-          if (!nextType || nextType === docState.docType) return;
-          docState.docType = nextType;
-          syncFormFieldsFromState();
-          refreshAllCalculationsAndPreview();
-        });
-      });
-
-      currencySelect.addEventListener("change", (e) => {
-        docState.currency = e.target.value;
-        renderLineItemsEditor();
-        refreshAllCalculationsAndPreview();
-      });
-
-      docNumberInput.addEventListener("input", (e) => {
-        docState.docNumber = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      issueDateInput.addEventListener("input", (e) => {
-        docState.issueDate = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      dueDateInput.addEventListener("input", (e) => {
-        docState.dueDate = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      senderNameInput.addEventListener("input", (e) => {
-        docState.senderName = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      senderContactInput.addEventListener("input", (e) => {
-        docState.senderContact = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      clientNameInput.addEventListener("input", (e) => {
-        docState.clientName = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      clientContactInput.addEventListener("input", (e) => {
-        docState.clientContact = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      // Line Items listeners
-      addLineItemBtn.addEventListener("click", handleAddLineItem);
-
-      clearAllItemsBtn.addEventListener("click", () => {
-        docState.items = [];
-        renderLineItemsEditor();
-        refreshAllCalculationsAndPreview();
-        showToast("All line items cleared");
-      });
-
-      // Adjustments & Terms listeners
-      discountPercentInput.addEventListener("input", (e) => {
-        docState.discountPercent = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      taxPercentInput.addEventListener("input", (e) => {
-        docState.taxPercent = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      extraFeeInput.addEventListener("input", (e) => {
-        docState.extraFee = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      paymentNotesInput.addEventListener("input", (e) => {
-        docState.paymentNotes = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      signatoryLabelInput.addEventListener("input", (e) => {
-        docState.signatoryLabel = e.target.value;
-        refreshAllCalculationsAndPreview();
-      });
-
-      // Drafts & Reset listeners
-      startBlankBtn.addEventListener("click", () => {
-        docState = createBlankDocument();
-        syncFormFieldsFromState();
-        renderLineItemsEditor();
-        refreshAllCalculationsAndPreview();
-        showToast("Started fresh blank document");
-        navigateToPage("details");
-      });
-
-      loadSampleBtn.addEventListener("click", () => {
-        docState = createSampleDocument();
-        syncFormFieldsFromState();
-        renderLineItemsEditor();
-        refreshAllCalculationsAndPreview();
-        showToast("Sample quotation loaded");
-        navigateToPage("details");
-      });
-
-      saveDraftBtn.addEventListener("click", () => {
-        const customTitle = draftTitleInput.value.trim();
-        const fallbackTitle = (docState.docType || "Document") + (docState.docNumber.trim() ? " " + docState.docNumber.trim() : "") + (docState.clientName.trim() ? " — " + docState.clientName.trim() : "");
-        const title = customTitle || fallbackTitle || "Saved Draft";
-
-        const drafts = getSavedDrafts();
-        drafts.unshift({
-          id: "draft-" + Date.now() + "-" + (++uidCounter),
-          title,
-          savedAt: new Date().toLocaleString("en-GB", {
+        // Format ISO date (YYYY-MM-DD) into clean readable date
+        function formatReadableDate(isoStr) {
+          if (!isoStr) return "\u2014";
+          const parts = isoStr.split("-");
+          if (parts.length !== 3) return isoStr;
+          const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          if (Number.isNaN(dateObj.getTime())) return isoStr;
+          return dateObj.toLocaleDateString("en-GB", {
             day: "2-digit",
             month: "short",
-            hour: "2-digit",
-            minute: "2-digit"
-          }),
-          data: cloneDoc(docState)
+            year: "numeric"
+          });
+        }
+
+        // Compute financial totals from current state
+        function calculateTotals() {
+          const subtotal = state.items.reduce((sum, item) => {
+            const qty = Math.max(0, Number(item.qty) || 0);
+            const price = Math.max(0, Number(item.price) || 0);
+            return sum + qty * price;
+          }, 0);
+
+          const discountRate = Math.min(100, Math.max(0, Number(state.discountPercent) || 0));
+          const taxRate = Math.min(100, Math.max(0, Number(state.taxPercent) || 0));
+
+          const discountAmount = subtotal * (discountRate / 100);
+          const taxableBase = Math.max(0, subtotal - discountAmount);
+          const taxAmount = taxableBase * (taxRate / 100);
+          const grandTotal = taxableBase + taxAmount;
+
+          return {
+            subtotal,
+            discountRate,
+            discountAmount,
+            taxRate,
+            taxAmount,
+            grandTotal
+          };
+        }
+
+        // Render editable line item rows in the left editor panel
+        function renderEditorItems() {
+          itemsContainer.innerHTML = "";
+          itemCountBadge.textContent = state.items.length + (state.items.length === 1 ? " item" : " items");
+
+          state.items.forEach((item, index) => {
+            const rowCard = document.createElement("div");
+            rowCard.className = "item-row-card";
+
+            const topRow = document.createElement("div");
+            topRow.className = "item-row-top";
+
+            const descInput = document.createElement("input");
+            descInput.type = "text";
+            descInput.placeholder = "Service or deliverable description";
+            descInput.value = item.description;
+            descInput.setAttribute("aria-label", "Item " + (index + 1) + " description");
+
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "btn-icon-remove";
+            removeBtn.title = "Remove line item";
+            removeBtn.setAttribute("aria-label", "Remove item " + (index + 1));
+            removeBtn.innerHTML = "&times;";
+
+            topRow.appendChild(descInput);
+            topRow.appendChild(removeBtn);
+
+            const bottomRow = document.createElement("div");
+            bottomRow.className = "item-row-bottom";
+
+            const qtyInput = document.createElement("input");
+            qtyInput.type = "number";
+            qtyInput.min = "0";
+            qtyInput.step = "1";
+            qtyInput.placeholder = "Qty";
+            qtyInput.value = item.qty;
+            qtyInput.className = "tabular-nums";
+            qtyInput.setAttribute("aria-label", "Item " + (index + 1) + " quantity");
+
+            const priceInput = document.createElement("input");
+            priceInput.type = "number";
+            priceInput.min = "0";
+            priceInput.step = "any";
+            priceInput.placeholder = "Unit price";
+            priceInput.value = item.price;
+            priceInput.className = "tabular-nums";
+            priceInput.setAttribute("aria-label", "Item " + (index + 1) + " unit price");
+
+            const lineTotalBadge = document.createElement("div");
+            lineTotalBadge.className = "item-line-badge tabular-nums";
+            const initialLineTotal = (Math.max(0, Number(item.qty) || 0)) * (Math.max(0, Number(item.price) || 0));
+            lineTotalBadge.textContent = formatMoney(initialLineTotal, state.currency);
+
+            // Live input listeners for this item row
+            descInput.addEventListener("input", (e) => {
+              item.description = e.target.value;
+              renderPreview();
+            });
+
+            qtyInput.addEventListener("input", (e) => {
+              item.qty = e.target.value === "" ? 0 : parseFloat(e.target.value);
+              const updatedLine = Math.max(0, item.qty) * Math.max(0, Number(item.price) || 0);
+              lineTotalBadge.textContent = formatMoney(updatedLine, state.currency);
+              renderPreview();
+            });
+
+            priceInput.addEventListener("input", (e) => {
+              item.price = e.target.value === "" ? 0 : parseFloat(e.target.value);
+              const updatedLine = Math.max(0, Number(item.qty) || 0) * Math.max(0, item.price);
+              lineTotalBadge.textContent = formatMoney(updatedLine, state.currency);
+              renderPreview();
+            });
+
+            removeBtn.addEventListener("click", () => {
+              state.items = state.items.filter((entry) => entry.id !== item.id);
+              renderEditorItems();
+              renderPreview();
+            });
+
+            bottomRow.appendChild(qtyInput);
+            bottomRow.appendChild(priceInput);
+            bottomRow.appendChild(lineTotalBadge);
+
+            rowCard.appendChild(topRow);
+            rowCard.appendChild(bottomRow);
+            itemsContainer.appendChild(rowCard);
+          });
+        }
+
+        // Sync form inputs from state object
+        function syncInputsFromState() {
+          toggleButtons.forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.docType === state.docType);
+          });
+
+          docNumberInput.value = state.docNumber;
+          currencySelect.value = state.currency;
+          issueDateInput.value = state.issueDate;
+          dueDateInput.value = state.dueDate;
+          senderNameInput.value = state.senderName;
+          senderContactInput.value = state.senderContact;
+          clientNameInput.value = state.clientName;
+          clientContactInput.value = state.clientContact;
+          discountInput.value = state.discountPercent;
+          taxInput.value = state.taxPercent;
+          paymentNotesInput.value = state.paymentNotes;
+
+          updateLabelsForDocType();
+          renderEditorItems();
+        }
+
+        // Adjust labels depending on whether Quotation or Invoice is active
+        function updateLabelsForDocType() {
+          const isInvoice = state.docType === "Invoice";
+          dueDateLabel.textContent = isInvoice ? "Payment Due Date" : "Valid Until Date";
+        }
+
+        // Render the right-hand A4 live document preview
+        function renderPreview() {
+          const isInvoice = state.docType === "Invoice";
+          const totals = calculateTotals();
+
+          prevDocType.textContent = state.docType.toUpperCase();
+          prevDocNumLabel.textContent = isInvoice ? "Invoice #:" : "Quote #:";
+          prevDocNumber.textContent = state.docNumber.trim() || "\u2014";
+          prevIssueDate.textContent = formatReadableDate(state.issueDate);
+          prevDueLabel.textContent = isInvoice ? "Due Date:" : "Valid Until:";
+          prevDueDate.textContent = formatReadableDate(state.dueDate);
+
+          prevSenderName.textContent = state.senderName.trim() || "Your Business / Studio Name";
+          prevSenderContact.textContent = state.senderContact.trim() || "Email, phone, and business address";
+
+          prevPartyEyebrow.textContent = isInvoice ? "Bill To" : "Prepared For";
+          prevClientName.textContent = state.clientName.trim() || "Client Name";
+          prevClientContact.textContent = state.clientContact.trim() || "Client contact details";
+
+          prevCalloutLabel.textContent = isInvoice ? "Amount Due" : "Estimated Total";
+          prevCalloutTotal.textContent = formatMoney(totals.grandTotal, state.currency);
+
+          // Render itemized rows
+          prevItemsBody.innerHTML = "";
+          if (state.items.length === 0) {
+            const emptyTr = document.createElement("tr");
+            const emptyTd = document.createElement("td");
+            emptyTd.colSpan = 4;
+            emptyTd.className = "empty-row-note";
+            emptyTd.textContent = "No line items added yet. Use '+ Add Line Item' in the editor panel.";
+            emptyTr.appendChild(emptyTd);
+            prevItemsBody.appendChild(emptyTr);
+          } else {
+            state.items.forEach((item) => {
+              const tr = document.createElement("tr");
+              const qty = Math.max(0, Number(item.qty) || 0);
+              const price = Math.max(0, Number(item.price) || 0);
+              const lineAmount = qty * price;
+
+              const tdDesc = document.createElement("td");
+              tdDesc.textContent = item.description.trim() || "Untitled service item";
+
+              const tdQty = document.createElement("td");
+              tdQty.className = "center";
+              tdQty.textContent = qty.toString();
+
+              const tdPrice = document.createElement("td");
+              tdPrice.className = "num";
+              tdPrice.textContent = formatMoney(price, state.currency);
+
+              const tdAmount = document.createElement("td");
+              tdAmount.className = "num";
+              tdAmount.style.fontWeight = "600";
+              tdAmount.textContent = formatMoney(lineAmount, state.currency);
+
+              tr.appendChild(tdDesc);
+              tr.appendChild(tdQty);
+              tr.appendChild(tdPrice);
+              tr.appendChild(tdAmount);
+              prevItemsBody.appendChild(tr);
+            });
+          }
+
+          // Totals breakdown
+          prevSubtotal.textContent = formatMoney(totals.subtotal, state.currency);
+
+          prevDiscountRow.style.display = totals.discountRate > 0 ? "flex" : "none";
+          prevDiscountLabel.textContent = "Discount (" + totals.discountRate + "%)";
+          prevDiscountAmount.textContent = "- " + formatMoney(totals.discountAmount, state.currency);
+
+          prevTaxRow.style.display = totals.taxRate > 0 ? "flex" : "none";
+          prevTaxLabel.textContent = "Tax (" + totals.taxRate + "%)";
+          prevTaxAmount.textContent = "+ " + formatMoney(totals.taxAmount, state.currency);
+
+          prevGrandLabel.textContent = isInvoice ? "Total Due" : "Total Quoted";
+          prevGrandTotal.textContent = formatMoney(totals.grandTotal, state.currency);
+
+          prevNotes.textContent = state.paymentNotes.trim() || "Thank you for your business.";
+        }
+
+        // Build clean plain-text summary for WhatsApp or email sharing
+        function buildTextSummary() {
+          const totals = calculateTotals();
+          const isInvoice = state.docType === "Invoice";
+          const lines = [
+            state.docType.toUpperCase() + " (" + (state.docNumber.trim() || "Draft") + ")",
+            "From: " + (state.senderName.trim() || "Studio"),
+            (isInvoice ? "Bill To: " : "Prepared For: ") + (state.clientName.trim() || "Client"),
+            "Issue Date: " + formatReadableDate(state.issueDate),
+            (isInvoice ? "Due Date: " : "Valid Until: ") + formatReadableDate(state.dueDate),
+            "----------------------------------------"
+          ];
+
+          state.items.forEach((item, idx) => {
+            const qty = Math.max(0, Number(item.qty) || 0);
+            const price = Math.max(0, Number(item.price) || 0);
+            const lineTotal = qty * price;
+            const title = item.description.trim() || ("Item " + (idx + 1));
+            lines.push((idx + 1) + ". " + title + " (" + qty + " x " + formatMoney(price, state.currency) + ") = " + formatMoney(lineTotal, state.currency));
+          });
+
+          lines.push("----------------------------------------");
+          lines.push("Subtotal: " + formatMoney(totals.subtotal, state.currency));
+          if (totals.discountRate > 0) {
+            lines.push("Discount (" + totals.discountRate + "%): -" + formatMoney(totals.discountAmount, state.currency));
+          }
+          if (totals.taxRate > 0) {
+            lines.push("Tax (" + totals.taxRate + "%): +" + formatMoney(totals.taxAmount, state.currency));
+          }
+          lines.push((isInvoice ? "TOTAL DUE: " : "TOTAL QUOTED: ") + formatMoney(totals.grandTotal, state.currency));
+
+          if (state.paymentNotes.trim()) {
+            lines.push("\nTerms & Notes:\n" + state.paymentNotes.trim());
+          }
+
+          return lines.join("\n");
+        }
+
+        // Clipboard helper with iframe-safe execCommand fallback
+        function copyTextSafe(text) {
+          return new Promise((resolve, reject) => {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+              navigator.clipboard.writeText(text).then(resolve).catch(() => {
+                fallbackExecCopy(text) ? resolve() : reject(new Error("Copy failed"));
+              });
+            } else {
+              fallbackExecCopy(text) ? resolve() : reject(new Error("Copy unavailable"));
+            }
+          });
+        }
+
+        function fallbackExecCopy(text) {
+          try {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            const ok = document.execCommand("copy");
+            document.body.removeChild(textarea);
+            return Boolean(ok);
+          } catch {
+            return false;
+          }
+        }
+
+        // Bind Editor Input Events
+        toggleButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosenType = btn.dataset.docType;
+            if (!chosenType || chosenType === state.docType) return;
+
+            state.docType = chosenType;
+            // Smart prefix swap if using standard QT- or INV- prefix
+            if (chosenType === "Invoice" && state.docNumber.startsWith("QT-")) {
+              state.docNumber = state.docNumber.replace(/^QT-/, "INV-");
+              docNumberInput.value = state.docNumber;
+            } else if (chosenType === "Quotation" && state.docNumber.startsWith("INV-")) {
+              state.docNumber = state.docNumber.replace(/^INV-/, "QT-");
+              docNumberInput.value = state.docNumber;
+            }
+
+            toggleButtons.forEach((b) => b.classList.toggle("active", b === btn));
+            updateLabelsForDocType();
+            renderPreview();
+          });
         });
 
-        setSavedDrafts(drafts);
-        draftTitleInput.value = "";
-        renderDraftsList();
-        showToast("Draft saved locally");
-      });
+        docNumberInput.addEventListener("input", (e) => {
+          state.docNumber = e.target.value;
+          renderPreview();
+        });
 
-      window.addEventListener("resize", () => {
-        if (!isMobileOrTablet()) {
-          sideMenu.classList.remove("drawer-open");
-          sidebarBackdrop.classList.remove("open");
-        }
-        applyPreviewZoom();
-      });
+        currencySelect.addEventListener("change", (e) => {
+          state.currency = e.target.value;
+          renderEditorItems();
+          renderPreview();
+        });
 
-      // =======================================================================
-      // INITIALIZATION
-      // =======================================================================
-      function init() {
-        const restored = loadPersistedState();
-        if (restored) {
-          docState = restored;
-        }
-        const initialDrafts = getSavedDrafts();
-        navDraftsCount.textContent = String(initialDrafts.length);
+        issueDateInput.addEventListener("input", (e) => {
+          state.issueDate = e.target.value;
+          renderPreview();
+        });
 
-        if (window.innerWidth < 640) {
-          previewZoom = 90;
-        }
+        dueDateInput.addEventListener("input", (e) => {
+          state.dueDate = e.target.value;
+          renderPreview();
+        });
 
-        syncFormFieldsFromState();
-        renderLineItemsEditor();
-        refreshAllCalculationsAndPreview();
-        renderDraftsList();
-        applyPreviewZoom();
+        senderNameInput.addEventListener("input", (e) => {
+          state.senderName = e.target.value;
+          renderPreview();
+        });
+
+        senderContactInput.addEventListener("input", (e) => {
+          state.senderContact = e.target.value;
+          renderPreview();
+        });
+
+        clientNameInput.addEventListener("input", (e) => {
+          state.clientName = e.target.value;
+          renderPreview();
+        });
+
+        clientContactInput.addEventListener("input", (e) => {
+          state.clientContact = e.target.value;
+          renderPreview();
+        });
+
+        discountInput.addEventListener("input", (e) => {
+          state.discountPercent = e.target.value === "" ? 0 : parseFloat(e.target.value);
+          renderPreview();
+        });
+
+        taxInput.addEventListener("input", (e) => {
+          state.taxPercent = e.target.value === "" ? 0 : parseFloat(e.target.value);
+          renderPreview();
+        });
+
+        paymentNotesInput.addEventListener("input", (e) => {
+          state.paymentNotes = e.target.value;
+          renderPreview();
+        });
+
+        addItemBtn.addEventListener("click", () => {
+          state.items.push({
+            id: "item-" + (++itemCounter),
+            description: "",
+            qty: 1,
+            price: 0
+          });
+          renderEditorItems();
+          renderPreview();
+
+          // Focus the newly added item description input
+          const allDescInputs = itemsContainer.querySelectorAll(".item-row-top input");
+          if (allDescInputs.length > 0) {
+            allDescInputs[allDescInputs.length - 1].focus();
+          }
+        });
+
+        // Header Actions
+        resetSampleBtn.addEventListener("click", () => {
+          state = getDefaultState();
+          syncInputsFromState();
+          renderPreview();
+          showStatus("Sample data restored");
+        });
+
+        copySummaryBtn.addEventListener("click", async () => {
+          const summaryText = buildTextSummary();
+          try {
+            await copyTextSafe(summaryText);
+            showStatus("Summary copied to clipboard");
+          } catch {
+            showStatus("Unable to auto-copy in this browser");
+          }
+        });
+
+        printPdfBtn.addEventListener("click", () => {
+          window.print();
+        });
+
+        // Initialize UI on load
+        syncInputsFromState();
+        renderPreview();
+      } catch (err) {
+        console.error("Failed to initialize LedgerCraft Studio:", err);
       }
-
-      init();
     })();
   </script>
 </body>
